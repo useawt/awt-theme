@@ -200,4 +200,4 @@ Reports about real barriers are treated as bugs, not feature requests.
 ## Dates
 
 - Statement prepared: 2026-07-17
-- Last reviewed: 2026-11-05
+- Last reviewed: 2026-12-19

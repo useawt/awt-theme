@@ -1,5 +1,5 @@
-## 2026.11.1 (2026-11-18)
+## 2026.12.0 (2026-12-19)
 
 ### [Improvement]
 
-- No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
+- Long Side nav link labels wrap onto a second line instead of being cut short.
