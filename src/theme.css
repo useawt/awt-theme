@@ -895,6 +895,30 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
 	position: relative;
 }
 
+/* Editor canvas: a side nav placed in a post or page rather than in the header.
+ *
+ * On the page it docks at the left edge of the window (Carbon's fixed 16rem
+ * panel). The editor has no window edge to give it: the block editor turns the
+ * fixed position into an ordinary one, and WordPress's layout then centred it in
+ * the text column as a 16rem box on Carbon's background, which read as a
+ * mistake (owner, 2026-12-19, with "On this page" menus at the top of posts).
+ * Here it takes the text column's width, so its links start where the text
+ * starts, on the editor's own background. It stays in the flow above the text,
+ * so it is selected and edited like any other block; pinning it beside the text
+ * as on the page would put it over the text in the editor.
+ *
+ * `display: block` because the page's narrow-screen rule below hides a side nav
+ * under 66rem, and in the editor that is measured on the canvas: with the
+ * settings sidebar open on a laptop the nav vanished from the editor, so it
+ * could not be seen or edited at all. The page's links fold into the header
+ * menu then; the editor has nowhere to fold them. */
+.editor-styles-wrapper .cds--side-nav:not(.cds--header .cds--side-nav) {
+	display: block;
+	inline-size: auto;
+	max-inline-size: var(--wp--style--global--content-size, 100%);
+	background-color: transparent;
+}
+
 .editor-styles-wrapper .cds--header .cds--side-nav {
 	position: absolute;
 	inset-block-start: 100%;
