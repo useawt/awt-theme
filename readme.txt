@@ -265,6 +265,9 @@ Reports about real barriers are treated as bugs, not feature requests.
 == Changelog ==
 
 <!-- CHANGELOG_START -->
+= 2026.12.2 (2026-12-19) =
+* [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
+
 = 2026.12.1 (2026-12-19) =
 * [Improvement] In Safari's editor, Shift with an arrow key selects text in a Content switcher label, not the whole block.
 
@@ -292,9 +295,6 @@ Reports about real barriers are treated as bugs, not feature requests.
 = 2026.10.12 (2026-10-21) =
 * [A11y] In Content switcher blocks, labels use 14px text and are no longer cut off at the bottom.
 * [A11y] Archive and blog pages no longer show a "Read more" link after each post.
-
-= 2026.10.11 (2026-10-16) =
-* [A11y] On narrow screens, notifications fit the section they are in, so the page no longer scrolls sideways and the close button stays in view.
 <!-- CHANGELOG_END -->
 
 == Upgrade Notice ==

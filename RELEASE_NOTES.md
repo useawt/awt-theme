@@ -1,5 +1,5 @@
-## 2026.12.1 (2026-12-19)
+## 2026.12.2 (2026-12-19)
 
 ### [Improvement]
 
-- In Safari's editor, Shift with an arrow key selects text in a Content switcher label, not the whole block.
+- No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
