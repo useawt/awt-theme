@@ -1597,6 +1597,38 @@ ol.wp-block-list {
 	letter-spacing: var(--cds-heading-compact-01-letter-spacing, 0.16px);
 }
 
+/* 5. Link labels wrap instead of being cut short.
+ *
+ * Carbon sets the label on one line with an ellipsis (`nowrap`, `overflow:
+ * hidden`, `text-overflow: ellipsis`), and a link inside a section is a fixed
+ * 2rem tall. In a 16rem rail a label of about 30 characters lost its end ("The
+ * largest websites with an o…", reported 2026-12-19 on an "On this page" menu),
+ * and larger text or wider text spacing cuts more: words a sighted reader cannot
+ * get back, while a screen reader still reads them all. The Tag and the Content
+ * switcher had the same fault and were fixed the same way.
+ *
+ * Wrapped labels grow the link instead. The block padding is what centers one
+ * line of Carbon's 1.25rem label in 2rem (0.375rem each side), so a one-line
+ * link keeps exactly Carbon's height, and only a label that needs a second line
+ * makes its link taller. The selectors outrank Carbon's
+ * (`.cds--side-nav__menu a.cds--side-nav__link`, 0-2-1, against 0-2-2 here, and
+ * `a.cds--side-nav__link > .cds--side-nav__link-text`, 0-2-1, against 0-3-1)
+ * whatever order the stylesheets load in, and like Carbon's they are not scoped
+ * to the side nav, so the links folded into the header menu on a narrow screen
+ * wrap too. */
+li.cds--side-nav__item > a.cds--side-nav__link {
+	block-size: auto;
+	min-block-size: 2rem;
+	padding-block: 0.375rem;
+}
+
+.cds--side-nav__item a.cds--side-nav__link > .cds--side-nav__link-text {
+	overflow: visible;
+	overflow-wrap: anywhere;
+	text-overflow: clip;
+	white-space: normal;
+}
+
 .admin-bar .cds--side-nav--ux {
 	inset-block-start: calc(var(--awt-admin-bar) + 3rem);
 	block-size: calc(100% - var(--awt-admin-bar) - 3rem);

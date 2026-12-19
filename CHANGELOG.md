@@ -10,6 +10,12 @@
      markdownlint enforces the structure in CI. Newest release first.
      The Unreleased section accumulates entries between releases. -->
 
+## Unreleased
+
+### [A11y]
+
+- Long Side nav link labels wrap onto a second line instead of being cut short.
+
 ## 2026.11.1 (2026-11-18)
 
 ### [Improvement]
