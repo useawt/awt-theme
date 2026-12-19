@@ -265,6 +265,9 @@ Reports about real barriers are treated as bugs, not feature requests.
 == Changelog ==
 
 <!-- CHANGELOG_START -->
+= 2026.12.1 (2026-12-19) =
+* [Improvement] In Safari's editor, Shift with an arrow key selects text in a Content switcher label, not the whole block.
+
 = 2026.12.0 (2026-12-19) =
 * [Improvement] Long Side nav link labels wrap onto a second line instead of being cut short.
 
@@ -292,10 +295,6 @@ Reports about real barriers are treated as bugs, not feature requests.
 
 = 2026.10.11 (2026-10-16) =
 * [A11y] On narrow screens, notifications fit the section they are in, so the page no longer scrolls sideways and the close button stays in view.
-
-= 2026.10.10 (2026-10-15) =
-* [A11y] In a vertical Inline set, links, tags and icons keep their own width, so a link's focus ring fits the link.
-* [Improvement] Toast notifications are laid out as in Carbon: title, subtitle and caption stacked, and the close button in the top corner, at every screen width.
 <!-- CHANGELOG_END -->
 
 == Upgrade Notice ==
