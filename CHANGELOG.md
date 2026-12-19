@@ -10,6 +10,13 @@
      markdownlint enforces the structure in CI. Newest release first.
      The Unreleased section accumulates entries between releases. -->
 
+## Unreleased
+
+### [Improvement]
+
+- In Safari's editor, Shift with an arrow key selects text in a Content switcher label instead of
+  the whole block.
+
 ## 2026.12.0 (2026-12-19)
 
 ### [Improvement]

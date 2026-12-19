@@ -4414,6 +4414,15 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
  * control and taller than the edge drawn above. */
 .awt-content-switcher--editor .cds--content-switcher__label {
 	line-height: 1;
+	/* Carbon clips the label (`overflow: hidden`, for its ellipsis). In the
+	 * editor that made WordPress 7.2, in WebKit (Safari), misjudge where the
+	 * caret was: the left arrow at the end of a segment's label jumped out to
+	 * the whole Content switcher, and Shift with an arrow key selected the
+	 * block instead of text (found 2026-12-19; `overflow: clip` did the same;
+	 * WebKit on 7.1 and Chromium were fine). Nothing is clipped here anyway:
+	 * the editor's text box wraps the label, so it never shows an ellipsis,
+	 * and a long label looks the same with this as without. */
+	overflow: visible;
 }
 /* Thin gray interior divider — short + vertically centered between segments,
  * matching Carbon's `.cds--content-switcher-btn + ...::before`. */
