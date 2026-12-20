@@ -265,6 +265,9 @@ Reports about real barriers are treated as bugs, not feature requests.
 == Changelog ==
 
 <!-- CHANGELOG_START -->
+= 2026.12.3 (2026-12-20) =
+* [Improvement] In the editor, a Side nav in a post or page sits at the left edge, where the page shows it.
+
 = 2026.12.2 (2026-12-19) =
 * [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
 
@@ -291,10 +294,6 @@ Reports about real barriers are treated as bugs, not feature requests.
 
 = 2026.10.13 (2026-10-23) =
 * [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
-
-= 2026.10.12 (2026-10-21) =
-* [A11y] In Content switcher blocks, labels use 14px text and are no longer cut off at the bottom.
-* [A11y] Archive and blog pages no longer show a "Read more" link after each post.
 <!-- CHANGELOG_END -->
 
 == Upgrade Notice ==
