@@ -10,6 +10,12 @@
      markdownlint enforces the structure in CI. Newest release first.
      The Unreleased section accumulates entries between releases. -->
 
+## Unreleased
+
+### [Improvement]
+
+- In the editor, a Side nav in a post or page sits at the left edge, where the page shows it.
+
 ## 2026.12.2 (2026-12-19)
 
 ### [Improvement]

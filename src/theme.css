@@ -902,10 +902,15 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
  * fixed position into an ordinary one, and WordPress's layout then centred it in
  * the text column as a 16rem box on Carbon's background, which read as a
  * mistake (owner, 2026-12-19, with "On this page" menus at the top of posts).
- * Here it takes the text column's width, so its links start where the text
- * starts, on the editor's own background. It stays in the flow above the text,
- * so it is selected and edited like any other block; pinning it beside the text
- * as on the page would put it over the text in the editor.
+ * Here it sits at the left edge of the canvas, Carbon's 16rem wide, on the
+ * editor's own background: where the page shows it. It first took the text
+ * column's width, so its links started where the text starts; that looked
+ * right on a laptop, where the column fills the canvas, but on a wide screen
+ * the column is centred and so was the nav (owner, 2026-12-20). The margin
+ * needs `!important` to beat WordPress's layout, which centres every child of
+ * the text column with `margin: auto !important`. It stays in the flow above
+ * the text, so it is selected and edited like any other block; pinning it
+ * beside the text as on the page would put it over the text in the editor.
  *
  * `display: block` because the page's narrow-screen rule below hides a side nav
  * under 66rem, and in the editor that is measured on the canvas: with the
@@ -914,8 +919,9 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
  * menu then; the editor has nowhere to fold them. */
 .editor-styles-wrapper .cds--side-nav:not(.cds--header .cds--side-nav) {
 	display: block;
-	inline-size: auto;
-	max-inline-size: var(--wp--style--global--content-size, 100%);
+	inline-size: 16rem;
+	max-inline-size: 100%;
+	margin-inline-start: 0 !important;
 	background-color: transparent;
 }
 
