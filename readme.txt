@@ -265,6 +265,9 @@ Reports about real barriers are treated as bugs, not feature requests.
 == Changelog ==
 
 <!-- CHANGELOG_START -->
+= 2026.12.4 (2026-12-21) =
+* [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
+
 = 2026.12.3 (2026-12-20) =
 * [Improvement] In the editor, a Side nav in a post or page sits at the left edge, where the page shows it.
 
@@ -291,9 +294,6 @@ Reports about real barriers are treated as bugs, not feature requests.
 
 = 2026.10.14 (2026-10-25) =
 * [A11y] Improved focus indicator visibility on tag blocks which are linked
-
-= 2026.10.13 (2026-10-23) =
-* [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
 <!-- CHANGELOG_END -->
 
 == Upgrade Notice ==

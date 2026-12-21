@@ -1,5 +1,5 @@
-## 2026.12.3 (2026-12-20)
+## 2026.12.4 (2026-12-21)
 
 ### [Improvement]
 
-- In the editor, a Side nav in a post or page sits at the left edge, where the page shows it.
+- No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
