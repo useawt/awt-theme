@@ -1470,6 +1470,12 @@ SVG;
 	}
 
 	/**
+	 * The parts of a notification, each Carbon's `<base>__<part>`, for inline
+	 * and toast alike.
+	 */
+	private const NOTIFICATION_PARTS = array( 'details', 'icon', 'text-wrapper', 'title', 'subtitle', 'caption', 'close-button' );
+
+	/**
 	 * Carbon CSS classes for the Notification component (inline and toast).
 	 *
 	 * @param string $el Sub-element being styled ('root' when not specified).
@@ -1479,8 +1485,11 @@ SVG;
 	private function classes_notification( string $el, array $v ): string {
 		$variant = ( $v['variant'] ?? 'inline' ) === 'toast' ? 'toast' : 'inline';
 		$base    = 'cds--' . $variant . '-notification';
-		$kind    = $v['kind'] ?? '';
-		$c       = $base;
+		if ( in_array( $el, self::NOTIFICATION_PARTS, true ) ) {
+			return $base . '__' . $el;
+		}
+		$kind = $v['kind'] ?? '';
+		$c    = $base;
 		if ( $kind ) {
 			$c .= ' ' . $base . '--' . $kind; }
 		if ( ! empty( $v['lowContrast'] ) ) {
