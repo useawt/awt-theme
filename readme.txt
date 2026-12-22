@@ -265,6 +265,9 @@ Reports about real barriers are treated as bugs, not feature requests.
 == Changelog ==
 
 <!-- CHANGELOG_START -->
+= 2026.12.5 (2026-12-22) =
+* [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
+
 = 2026.12.4 (2026-12-21) =
 * [Improvement] No changes in the theme itself. It carries the same version number as the AWT Blocks plugin, which has changes in this release.
 
@@ -291,9 +294,6 @@ Reports about real barriers are treated as bugs, not feature requests.
 
 = 2026.10.15 (2026-10-25) =
 * [A11y] The arrow on Accordion and FAQ blocks points up when a section is open and turns as it opens.
-
-= 2026.10.14 (2026-10-25) =
-* [A11y] Improved focus indicator visibility on tag blocks which are linked
 <!-- CHANGELOG_END -->
 
 == Upgrade Notice ==
