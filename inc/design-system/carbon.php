@@ -990,6 +990,14 @@ SVG;
 	}
 
 	/**
+	 * The button kinds and sizes Carbon has. A kind or size saved by another
+	 * design system (a kind Carbon has no styles for) draws as Carbon's
+	 * primary, large button instead of an unstyled one.
+	 */
+	private const BUTTON_KINDS = array( 'primary', 'secondary', 'tertiary', 'ghost', 'danger', 'danger--tertiary', 'danger--ghost' );
+	private const BUTTON_SIZES = array( 'sm', 'md', 'lg', 'xl', '2xl' );
+
+	/**
 	 * Carbon CSS classes for the Button component.
 	 *
 	 * @param string $el Sub-element being styled ('root' when not specified).
@@ -1001,8 +1009,8 @@ SVG;
 			case 'icon':
 				return 'cds--btn__icon';
 			default:
-				$kind      = $v['kind'] ?? 'primary';
-				$size      = $v['size'] ?? 'lg';
+				$kind      = in_array( $v['kind'] ?? 'primary', self::BUTTON_KINDS, true ) ? $v['kind'] ?? 'primary' : 'primary';
+				$size      = in_array( $v['size'] ?? 'lg', self::BUTTON_SIZES, true ) ? $v['size'] ?? 'lg' : 'lg';
 				$modifiers = array( $kind, $size );
 				if ( ! empty( $v['expressive'] ) ) {
 					$modifiers[] = 'expressive'; }
