@@ -960,7 +960,7 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
    simply unreachable on a phone. Carbon's guidance is that a persistent side nav
    collapses into the header's menu button, and `awt/side-nav`'s view.js now does
    that: below this breakpoint it moves the nav's `<nav>` element into the
-   header's slide-out menu, so what stays hidden here is the empty `<aside>`.
+   header's slide-out menu, so what stays hidden here is the empty panel.
    Everything below styles that folded-in copy.
 
    view.js reads the width it folds at from `--awt-side-nav-fold`, so another
