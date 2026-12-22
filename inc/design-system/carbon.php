@@ -1585,6 +1585,10 @@ SVG;
 				return 'cds--form__helper-text';
 			case 'group-error':
 				return 'cds--form-requirement';
+			case 'group-validation':
+				return 'cds--radio-button__validation-msg';
+			case 'group-icon':
+				return 'cds--radio-button__invalid-icon';
 			case 'button-wrapper':
 				return 'cds--radio-button-wrapper';
 			case 'button-input':
