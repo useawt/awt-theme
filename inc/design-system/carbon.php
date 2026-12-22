@@ -1597,6 +1597,16 @@ SVG;
 	 */
 	private function classes_select( string $el, array $v ): string {
 		switch ( $el ) {
+			case 'inner-wrapper':
+				return 'cds--select-input__wrapper';
+			case 'chevron':
+				return 'cds--select__arrow';
+			case 'icon':
+				return 'cds--select__invalid-icon';
+			case 'message':
+				return 'cds--form-requirement';
+			case 'helper':
+				return 'cds--form__helper-text';
 			case 'input':
 				$size = (string) ( $v['size'] ?? 'md' );
 				$c    = 'cds--select-input cds--select-input--' . $size;
