@@ -1285,6 +1285,10 @@ SVG;
 	 */
 	private function classes_header_nav( string $el, array $v ): string {
 		switch ( $el ) {
+			// The nav item's <li>. Carbon puts no class on it; `isActive` and
+			// `isCurrent` reach it for systems that style the item itself.
+			case 'item':
+				return '';
 			case 'menu-bar':
 				return 'cds--header__menu-bar';
 			case 'menu-item':
