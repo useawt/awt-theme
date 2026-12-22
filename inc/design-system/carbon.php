@@ -1790,6 +1790,17 @@ SVG;
 	 */
 	private function classes_text_input( string $el, array $v ): string {
 		switch ( $el ) {
+			case 'outer-wrapper':
+				return 'cds--text-input__field-outer-wrapper';
+			case 'icon':
+				// The status icon: invalid wins over warning, as in the field.
+				return empty( $v['invalid'] ) && ! empty( $v['warn'] )
+					? 'cds--text-input__invalid-icon cds--text-input__invalid-icon--warning'
+					: 'cds--text-input__invalid-icon';
+			case 'message':
+				return 'cds--form-requirement';
+			case 'helper':
+				return 'cds--form__helper-text';
 			case 'field-wrapper':
 				$c = 'cds--text-input__field-wrapper';
 				if ( ! empty( $v['invalid'] ) ) {
