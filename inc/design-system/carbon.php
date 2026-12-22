@@ -1519,6 +1519,14 @@ SVG;
 	 */
 	private function classes_password_input( string $el, array $v ): string {
 		switch ( $el ) {
+			case 'outer-wrapper':
+				return 'cds--text-input__field-outer-wrapper';
+			case 'toggle':
+				return 'cds--text-input--password__visibility__toggle';
+			case 'message':
+				return 'cds--form-requirement';
+			case 'helper':
+				return 'cds--form__helper-text';
 			case 'field-wrapper':
 				$c = 'cds--text-input__field-wrapper';
 				if ( ! empty( $v['invalid'] ) ) {
