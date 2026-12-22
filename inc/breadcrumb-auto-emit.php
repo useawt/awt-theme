@@ -11,8 +11,9 @@
  *   - awt_breadcrumb_home_text         (default "Home")
  *   - awt_breadcrumb_404_text          (default "Page not found")
  *
- * Suppress behavior: when an awt/breadcrumb block is present in the post
- * content, the auto-emit suppresses itself to avoid duplicate <nav> landmarks.
+ * Suppress behavior: when the post content has a breadcrumb block of its own
+ * (AWT's, or WordPress's own Breadcrumbs block), the auto-emit suppresses
+ * itself to avoid duplicate <nav> landmarks.
  *
  * @package AWT\Theme
  */
@@ -32,6 +33,28 @@ if ( ! defined( 'ABSPATH' ) ) {
  * show_in_rest so the editor's Document → Breadcrumb panel can bind to it.
  */
 const META_HIDE = 'awt_theme_hide_breadcrumb';
+
+/**
+ * Blocks that draw a breadcrumb trail of their own: AWT's, and WordPress's own
+ * Breadcrumbs block (WordPress 7).
+ */
+const TRAIL_BLOCKS = array( 'awt/breadcrumb', 'core/breadcrumbs' );
+
+/**
+ * Whether a post's content has a breadcrumb block of its own, so the page
+ * already has a trail and the automatic one would be a second.
+ *
+ * @param \WP_Post $post The post.
+ * @return bool
+ */
+function has_own_trail( \WP_Post $post ): bool {
+	foreach ( TRAIL_BLOCKS as $block_name ) {
+		if ( has_block( $block_name, $post ) ) {
+			return true;
+		}
+	}
+	return false;
+}
 
 /**
  * Resolution helper: AWT Settings → filter → spec default.
@@ -309,7 +332,8 @@ function build_trail(): array {
 /**
  * Render the auto-emit breadcrumb HTML.
  *
- * Suppresses when post content contains an awt/breadcrumb block.
+ * Suppresses when the post content has a breadcrumb block of its own
+ * (has_own_trail()).
  *
  * When the awt-blocks plugin is active, the trail renders through the real
  * awt/breadcrumb block (via do_blocks()), so WordPress enqueues the block's
@@ -326,7 +350,7 @@ function render(): string {
 
 	if ( is_singular() ) {
 		$post = get_queried_object();
-		if ( $post instanceof \WP_Post && has_block( 'awt/breadcrumb', $post ) ) {
+		if ( $post instanceof \WP_Post && has_own_trail( $post ) ) {
 			return '';
 		}
 	}
