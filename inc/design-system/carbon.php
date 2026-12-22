@@ -1040,8 +1040,12 @@ SVG;
 				return 'cds--form__helper-text';
 			case 'requirement':
 				return 'cds--form-requirement';
+			case 'validation':
+				return 'cds--checkbox__validation-msg';
+			case 'icon':
+				return 'cds--checkbox__invalid-icon';
 			default:
-				return 'cds--form-item cds--checkbox-wrapper';
+				return 'cds--form-item cds--checkbox-wrapper' . ( empty( $v['invalid'] ) ? '' : ' cds--checkbox-wrapper--invalid' );
 		}
 	}
 
