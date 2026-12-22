@@ -2,7 +2,7 @@
 /**
  * Title: AWT page: Home (Hero + Feature grid + FAQ)
  * Slug: awt/page-home
- * Design system: carbon
+ * Design system: *
  * Description: Full home-page starter: hero with CTAs, three-column feature grid, and FAQ accordion. Pair it with the "Page without title" template so the hero is the page's main heading.
  * Categories: awt-theme-section
  * Keywords: home, landing, hero, marketing, starter

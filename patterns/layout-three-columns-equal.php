@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: three columns (equal)
  * Slug: awt/layout-three-columns-equal
- * Design system: carbon
+ * Design system: *
  * Description: Three equal columns, for feature grids or cards.
  * Categories: awt-theme-section
  * Keywords: layout, three columns, equal, feature grid

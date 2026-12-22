@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Call-to-action section
  * Slug: awt/cta-section
- * Design system: carbon
+ * Design system: *
  * Description: A centered headline, short text and a primary button.
  * Categories: awt-theme-section
  * Keywords: cta, call to action, conversion

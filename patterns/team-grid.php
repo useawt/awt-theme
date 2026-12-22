@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Team grid
  * Slug: awt/team-grid
- * Design system: carbon
+ * Design system: *
  * Description: Team members in three columns, each with photo, name and role.
  * Categories: awt-theme-section
  * Keywords: team, people, about, staff

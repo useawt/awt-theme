@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: stacked sections
  * Slug: awt/layout-stacked-sections
- * Design system: carbon
+ * Design system: *
  * Description: Three sections stacked one above the other, for building longer pages.
  * Categories: awt-theme-section
  * Keywords: layout, stacked, sections, vertical rhythm, page

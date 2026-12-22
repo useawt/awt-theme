@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Stats bar
  * Slug: awt/stats-bar
- * Design system: carbon
+ * Design system: *
  * Description: Four statistics with large numbers and short labels.
  * Categories: awt-theme-section
  * Keywords: stats, statistics, metrics, kpi, numbers

@@ -77,7 +77,11 @@ interface DesignSystemInterface {
 
 	/**
 	 * Header presets.
-	 *   slug => [ 'label', 'description', 'content' (block markup), 'svg' (preview) ]
+	 *   slug => [ 'label', 'description', 'content' (block markup), 'svg' (preview), 'keywords'? ]
+	 * Applied by the welcome wizard and AWT Settings, and registered as the
+	 * Site Editor's header patterns (`awt/header-preset-<slug>`). 'content' is
+	 * the whole header part, including the header element's own wrapper.
+	 * 'keywords' (optional) replaces the patterns' default search keywords.
 	 */
 	public function get_header_presets(): array;
 

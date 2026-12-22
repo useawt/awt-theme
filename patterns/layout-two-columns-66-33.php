@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: two columns (66/33)
  * Slug: awt/layout-two-columns-66-33
- * Design system: carbon
+ * Design system: *
  * Description: Main content (2/3) beside a sidebar (1/3).
  * Categories: awt-theme-section
  * Keywords: layout, two columns, 66/33, main + sidebar, asymmetric

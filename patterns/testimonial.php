@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Testimonial
  * Slug: awt/testimonial
- * Design system: carbon
+ * Design system: *
  * Description: A customer quote with attribution.
  * Categories: awt-theme-section
  * Keywords: quote, testimonial, customer, case study

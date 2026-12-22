@@ -2,7 +2,7 @@
 /**
  * Title: AWT page: About
  * Slug: awt/page-about
- * Design system: carbon
+ * Design system: *
  * Description: A starter About page with an intro and a Team grid.
  * Categories: awt-theme-section
  * Keywords: page, about, team, story

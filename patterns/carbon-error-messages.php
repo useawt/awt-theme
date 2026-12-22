@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Error messages
  * Slug: awt/carbon-error-messages
- * Design system: carbon
+ * Design system: *
  * Description: Inline and page-level error notifications you can adapt.
  * Categories: awt-theme-section
  * Keywords: error, alert, notification, failure

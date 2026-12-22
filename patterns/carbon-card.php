@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Card
  * Slug: awt/carbon-card
- * Design system: carbon
+ * Design system: *
  * Description: A tile with a heading, text and an optional action.
  * Categories: awt-theme-section
  * Keywords: card, tile, content tile

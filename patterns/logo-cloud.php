@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Logo cloud
  * Slug: awt/logo-cloud
- * Design system: carbon
+ * Design system: *
  * Description: A row of customer or partner logos, with an optional heading.
  * Categories: awt-theme-section
  * Keywords: logos, customers, partners, social proof, brands
@@ -11,8 +11,8 @@
  */
 ?>
 <!-- wp:awt/section {"paddingBlock":"08","maxWidth":"content","ariaLabel":"Trusted by"} -->
-<!-- wp:heading {"level":3,"textAlign":"center","style":{"typography":{"fontSize":"var(--cds-body-02-font-size)"}}} -->
-<h3 class="wp-block-heading has-text-align-center" style="font-size:var(--cds-body-02-font-size)">Trusted by teams at</h3>
+<!-- wp:heading {"level":3,"textAlign":"center","fontSize":"body-02"} -->
+<h3 class="wp-block-heading has-text-align-center has-body-02-font-size">Trusted by teams at</h3>
 <!-- /wp:heading -->
 
 <!-- wp:columns {"verticalAlignment":"center"} -->

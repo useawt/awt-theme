@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: two columns (75/25)
  * Slug: awt/layout-two-columns-75-25
- * Design system: carbon
+ * Design system: *
  * Description: Main content (3/4) beside a narrow sidebar (1/4).
  * Categories: awt-theme-section
  * Keywords: layout, two columns, 75/25, main + narrow sidebar

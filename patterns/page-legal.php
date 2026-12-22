@@ -2,7 +2,7 @@
 /**
  * Title: AWT page: Legal
  * Slug: awt/page-legal
- * Design system: carbon
+ * Design system: *
  * Description: A starter for terms, privacy or accessibility statement pages, with a last-updated date.
  * Categories: awt-theme-section
  * Keywords: page, legal, terms of service, privacy, accessibility statement

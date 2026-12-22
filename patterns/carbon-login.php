@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Login
  * Slug: awt/carbon-login
- * Design system: carbon
+ * Design system: *
  * Description: A centered login form with a forgotten-password link.
  * Categories: awt-theme-section
  * Keywords: login, signin, authentication, account

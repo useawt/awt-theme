@@ -163,9 +163,8 @@ class Carbon implements DesignSystemInterface {
 			// navigation, and an author told to look for that will not find
 			// "Side nav" in the Site Editor.
 			//
-			// These four strings are duplicated in patterns/header-preset-*.php,
-			// which WordPress reads statically from the file comment and so
-			// cannot call this method. Change both places together.
+			// These are also the Site Editor's header patterns: inc/pattern-registry.php
+			// registers each preset as `awt/header-preset-<slug>` from this method.
 			'marketing'     => array(
 				'label'       => __( 'Marketing', 'awt' ),
 				'description' => __( 'Your logo, menu links, and one or two icon buttons. For landing pages and product sites.', 'awt' ),
@@ -241,7 +240,7 @@ class Carbon implements DesignSystemInterface {
 <!-- /wp:awt/header-nav -->
 
 <!-- wp:awt/header-global -->
-<!-- wp:awt/button {"text":"Get started","kind":"primary","size":"md","className":"awt-hide-on-mobile"} /-->
+<!-- wp:awt/button {"text":"Get started","kind":"primary","size":"md","href":"/contact/","className":"awt-hide-on-mobile"} /-->
 <!-- wp:awt/color-scheme-toggle {"kind":"icon-only"} /-->
 <!-- /wp:awt/header-global -->',
 

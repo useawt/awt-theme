@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: three columns (25/50/25)
  * Slug: awt/layout-three-columns-25-50-25
- * Design system: carbon
+ * Design system: *
  * Description: A wide main column between two sidebars.
  * Categories: awt-theme-section
  * Keywords: layout, three columns, asymmetric, sidebar, center-weighted

@@ -2,7 +2,7 @@
 /**
  * Title: AWT page: Pricing
  * Slug: awt/page-pricing
- * Design system: carbon
+ * Design system: *
  * Description: A starter Pricing page with a pricing table, an FAQ accordion and a call to action.
  * Categories: awt-theme-section
  * Keywords: page, pricing, plans, tiers

@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Empty state
  * Slug: awt/carbon-empty-states
- * Design system: carbon
+ * Design system: *
  * Description: A centered "no results" message with text and an optional action.
  * Categories: awt-theme-section
  * Keywords: empty state, no results, no data, first run, zero state

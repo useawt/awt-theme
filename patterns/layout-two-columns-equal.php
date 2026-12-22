@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: two columns (equal)
  * Slug: awt/layout-two-columns-equal
- * Design system: carbon
+ * Design system: *
  * Description: Two equal columns. The most common multi-column layout.
  * Categories: awt-theme-section
  * Keywords: layout, two columns, 50/50, equal, split

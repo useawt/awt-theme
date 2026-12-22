@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Disclosure
  * Slug: awt/carbon-disclosure
- * Design system: carbon
+ * Design system: *
  * Description: Click-to-open pop-ups: a toggletip beside a label, and a menu button with a set of actions.
  * Categories: awt-theme-section
  * Keywords: disclosure, toggletip, popover, menu button, reveal

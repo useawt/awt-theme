@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Feature grid
  * Slug: awt/feature-grid
- * Design system: carbon
+ * Design system: *
  * Description: Three-column feature grid with icon + heading + description per cell.
  * Categories: awt-theme-section, columns
  * Keywords: features, grid, marketing

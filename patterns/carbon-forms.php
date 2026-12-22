@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Form
  * Slug: awt/carbon-forms
- * Design system: carbon
+ * Design system: *
  * Description: A starter form with labelled fields, a checkbox and a submit button.
  * Categories: awt-theme-section
  * Keywords: form, input, signup, register

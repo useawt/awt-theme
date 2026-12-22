@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: four columns (equal)
  * Slug: awt/layout-four-columns-equal
- * Design system: carbon
+ * Design system: *
  * Description: Four equal columns, for stats, logos or dense feature grids.
  * Categories: awt-theme-section
  * Keywords: layout, four columns, equal, stats, grid

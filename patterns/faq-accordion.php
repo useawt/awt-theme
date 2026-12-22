@@ -2,7 +2,7 @@
 /**
  * Title: AWT: FAQ accordion
  * Slug: awt/faq-accordion
- * Design system: carbon
+ * Design system: *
  * Description: A heading and a question-and-answer accordion.
  * Categories: awt-theme-section, text
  * Keywords: faq, accordion, questions

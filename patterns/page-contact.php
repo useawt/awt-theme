@@ -2,7 +2,7 @@
 /**
  * Title: AWT page: Contact
  * Slug: awt/page-contact
- * Design system: carbon
+ * Design system: *
  * Description: A starter Contact page with an intro and a contact form.
  * Categories: awt-theme-section
  * Keywords: page, contact, form, message

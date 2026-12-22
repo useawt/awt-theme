@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Contact form
  * Slug: awt/contact-form
- * Design system: carbon
+ * Design system: *
  * Description: A contact form with name, email and message. Set its Action URL in the Form block settings.
  * Categories: awt-theme-section
  * Keywords: contact, form, message, inquiry

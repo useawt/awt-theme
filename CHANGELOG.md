@@ -10,6 +10,15 @@
      markdownlint enforces the structure in CI. Newest release first.
      The Unreleased section accumulates entries between releases. -->
 
+## Unreleased
+
+### [Improvement]
+
+- Picking a header preset in the Site Editor now keeps the header bar's styling, and gives the same
+  header as picking it in AWT Settings.
+- The Get started button in the Marketing header preset now links to /contact/ when you pick the
+  preset in AWT Settings or the welcome wizard.
+
 ## 2026.12.5 (2026-12-22)
 
 ### [Improvement]

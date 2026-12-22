@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Newsletter signup
  * Slug: awt/newsletter-signup
- * Design system: carbon
+ * Design system: *
  * Description: An email sign-up with a heading, short text and a Subscribe button.
  * Categories: awt-theme-section
  * Keywords: newsletter, email, signup, subscribe

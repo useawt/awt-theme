@@ -2,7 +2,7 @@
 /**
  * Title: AWT page: Documentation index
  * Slug: awt/page-docs-index
- * Design system: carbon
+ * Design system: *
  * Description: A starter documentation home page with cards linking to each section.
  * Categories: awt-theme-section
  * Keywords: page, docs, documentation, knowledge base

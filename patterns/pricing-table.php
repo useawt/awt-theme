@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Pricing table
  * Slug: awt/pricing-table
- * Design system: carbon
+ * Design system: *
  * Description: Three pricing tiles above a table comparing their features.
  * Categories: awt-theme-section
  * Keywords: pricing, plans, tiers, comparison, editions

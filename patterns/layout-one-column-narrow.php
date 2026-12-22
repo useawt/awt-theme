@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: one column (narrow)
  * Slug: awt/layout-one-column-narrow
- * Design system: carbon
+ * Design system: *
  * Description: One narrow column that keeps lines short, for long articles.
  * Categories: awt-theme-section
  * Keywords: layout, one column, narrow, reading, prose

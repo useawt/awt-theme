@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: one column (contained)
  * Slug: awt/layout-one-column-contained
- * Design system: carbon
+ * Design system: *
  * Description: One column at the standard content width, for most pages.
  * Categories: awt-theme-section
  * Keywords: layout, one column, single, contained

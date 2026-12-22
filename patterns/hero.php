@@ -2,7 +2,7 @@
 /**
  * Title: AWT: Hero
  * Slug: awt/hero
- * Design system: carbon
+ * Design system: *
  * Description: A centered hero with an eyebrow, headline, short text and a primary button.
  * Categories: awt-theme-section, header
  * Keywords: hero, headline, marketing, banner

@@ -5,10 +5,9 @@
  * Two responsibilities:
  *
  *   1. preset_content( $slug ) — canonical block markup for each of the four
- *      header presets. Kept here (not read from the pattern files) so the
- *      auto-apply path doesn't depend on stripping a pattern docblock.
- *      Patterns under /patterns/header-preset-* are for the Site Editor's
- *      inserter UI; this PHP-side copy is for programmatic application.
+ *      header presets, from the active design system. The Site Editor's
+ *      header patterns (`awt/header-preset-*`) are registered from the same
+ *      content in inc/pattern-registry.php, so there is one copy of each.
  *
  *   2. apply_header_preset( $slug ) — writes the chosen preset's markup
  *      into the active theme's `header` wp_template_part post. WordPress

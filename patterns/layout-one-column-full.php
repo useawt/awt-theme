@@ -2,7 +2,7 @@
 /**
  * Title: AWT layout: one column (full width)
  * Slug: awt/layout-one-column-full
- * Design system: carbon
+ * Design system: *
  * Description: One column that fills the content area, for hero or image-led sections.
  * Categories: awt-theme-section
  * Keywords: layout, one column, full width, hero, bleed
