@@ -961,7 +961,18 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
    collapses into the header's menu button, and `awt/side-nav`'s view.js now does
    that: below this breakpoint it moves the nav's `<nav>` element into the
    header's slide-out menu, so what stays hidden here is the empty `<aside>`.
-   Everything below styles that folded-in copy. */
+   Everything below styles that folded-in copy.
+
+   view.js reads the width it folds at from `--awt-side-nav-fold`, so another
+   design system can set its own. Keep this value equal to the `max-width` of
+   the media query below: CSS cannot use a custom property in a media query,
+   and if the two disagree the nav is hidden with its links nowhere, or shown
+   twice. The selector is the block's own class, which every design system's
+   side nav carries. */
+.wp-block-awt-side-nav {
+	--awt-side-nav-fold: 65.98rem;
+}
+
 @media (max-width: 65.98rem) {
 	.cds--side-nav--persistent {
 		display: none;
