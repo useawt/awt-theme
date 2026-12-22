@@ -1754,6 +1754,15 @@ SVG;
 	 */
 	private function classes_text_area( string $el, array $v ): string {
 		switch ( $el ) {
+			case 'icon':
+				// The status icon: invalid wins over warning, as in the field.
+				return empty( $v['invalid'] ) && ! empty( $v['warn'] )
+					? 'cds--text-area__invalid-icon cds--text-area__invalid-icon--warning'
+					: 'cds--text-area__invalid-icon';
+			case 'message':
+				return 'cds--form-requirement';
+			case 'helper':
+				return 'cds--form__helper-text';
 			case 'inner-wrapper':
 				$c = 'cds--text-area__wrapper';
 				if ( ! empty( $v['invalid'] ) ) {
