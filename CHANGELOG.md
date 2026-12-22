@@ -20,8 +20,8 @@
   preset in AWT Settings or the welcome wizard.
 - Turning a header icon on or off in AWT Settings no longer damages a header you edited in the Site
   Editor.
-- A page that uses WordPress's own Breadcrumbs block no longer shows a second breadcrumb trail above
-  the content.
+- A page no longer shows two breadcrumb trails when it has a breadcrumb block of its own, AWT's or
+  WordPress's, in its content, template or header.
 
 ## 2026.12.5 (2026-12-22)
 

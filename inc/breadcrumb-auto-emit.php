@@ -11,9 +11,11 @@
  *   - awt_breadcrumb_home_text         (default "Home")
  *   - awt_breadcrumb_404_text          (default "Page not found")
  *
- * Suppress behavior: when the post content has a breadcrumb block of its own
- * (AWT's, or WordPress's own Breadcrumbs block), the auto-emit suppresses
- * itself to avoid duplicate <nav> landmarks.
+ * Suppress behavior: when the page already has a breadcrumb block of its own
+ * (AWT's, or WordPress's own Breadcrumbs block), in the post content or
+ * anywhere that renders before or inside <main> (the header, the template, a
+ * pattern), the auto-emit suppresses itself to avoid duplicate <nav>
+ * landmarks.
  *
  * @package AWT\Theme
  */
@@ -54,6 +56,31 @@ function has_own_trail( \WP_Post $post ): bool {
 		}
 	}
 	return false;
+}
+
+/**
+ * What this request has rendered so far: whether a breadcrumb block drew a
+ * trail, and how many query loops are rendering right now.
+ *
+ * The automatic trail is decided when <main> has finished rendering, so by
+ * then everything above it and inside it has rendered too: the header, the
+ * template's own blocks, the post content, patterns. A breadcrumb block in
+ * any of them has drawn its trail, and the automatic one would be a second.
+ * A breadcrumb inside a query loop belongs to one listed post, not to the
+ * page, so it does not count. A breadcrumb after <main>, in the footer, is
+ * not seen.
+ *
+ * @return \stdClass { rendered: bool, loop_depth: int }
+ */
+function trail_state(): \stdClass {
+	static $state = null;
+	if ( null === $state ) {
+		$state = (object) array(
+			'rendered'   => false,
+			'loop_depth' => 0,
+		);
+	}
+	return $state;
 }
 
 /**
@@ -332,8 +359,8 @@ function build_trail(): array {
 /**
  * Render the auto-emit breadcrumb HTML.
  *
- * Suppresses when the post content has a breadcrumb block of its own
- * (has_own_trail()).
+ * Suppresses when a breadcrumb block has already drawn a trail on this
+ * request (trail_state()), or the post content has one (has_own_trail()).
  *
  * When the awt-blocks plugin is active, the trail renders through the real
  * awt/breadcrumb block (via do_blocks()), so WordPress enqueues the block's
@@ -348,6 +375,9 @@ function render(): string {
 		return '';
 	}
 
+	if ( trail_state()->rendered ) {
+		return '';
+	}
 	if ( is_singular() ) {
 		$post = get_queried_object();
 		if ( $post instanceof \WP_Post && has_own_trail( $post ) ) {
@@ -524,6 +554,43 @@ function wrap_region( string $breadcrumb, array $padding ): string {
 		$breadcrumb // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup, escaped on render by the breadcrumb block.
 	);
 }
+
+/**
+ * Count query loops as they start rendering (see trail_state()). Last in
+ * line, and only when nothing has already replaced the block's output, since
+ * then render_block, which counts the loop as finished, does not run.
+ */
+add_filter(
+	'pre_render_block',
+	static function ( $pre, array $block ) {
+		if ( null === $pre && 'core/post-template' === ( $block['blockName'] ?? '' ) ) {
+			++trail_state()->loop_depth;
+		}
+		return $pre;
+	},
+	PHP_INT_MAX,
+	2
+);
+
+/**
+ * Note a breadcrumb block that drew a trail outside a query loop, and count
+ * query loops as they finish (see trail_state()).
+ */
+add_filter(
+	'render_block',
+	static function ( string $block_content, array $block ): string {
+		$name  = (string) ( $block['blockName'] ?? '' );
+		$state = trail_state();
+		if ( 'core/post-template' === $name ) {
+			$state->loop_depth = max( 0, $state->loop_depth - 1 );
+		} elseif ( 0 === $state->loop_depth && in_array( $name, TRAIL_BLOCKS, true ) && '' !== trim( $block_content ) ) {
+			$state->rendered = true;
+		}
+		return $block_content;
+	},
+	10,
+	2
+);
 
 /**
  * Emit the breadcrumb as a sibling immediately *before* the main content area.

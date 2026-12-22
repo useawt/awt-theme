@@ -3,8 +3,9 @@
  * The automatic breadcrumb steps aside when the page has a trail of its own.
  *
  * A page whose content has AWT's Breadcrumb block, or WordPress's own
- * Breadcrumbs block (WordPress 7), already shows a trail; the automatic one
- * above <main> would be a second, with the same name.
+ * Breadcrumbs block (WordPress 7), already shows a trail; so does one whose
+ * template or header has one. The automatic trail above <main> would be a
+ * second, with the same name.
  *
  * @package AWT\Theme
  */
@@ -17,9 +18,19 @@ use AWT\Theme\Breadcrumb;
  * What has_own_trail() and render() answer for each kind of page content.
  *
  * @covers \AWT\Theme\Breadcrumb\has_own_trail
+ * @covers \AWT\Theme\Breadcrumb\trail_state
  * @covers \AWT\Theme\Breadcrumb\render
  */
 class Test_Breadcrumb_Own_Trail extends WP_UnitTestCase {
+
+	/**
+	 * Each test starts as a fresh request would: no trail drawn yet.
+	 */
+	public function set_up(): void {
+		parent::set_up();
+		Breadcrumb\trail_state()->rendered   = false;
+		Breadcrumb\trail_state()->loop_depth = 0;
+	}
 
 	/**
 	 * A child page with the given content.
@@ -68,5 +79,34 @@ class Test_Breadcrumb_Own_Trail extends WP_UnitTestCase {
 		$core = $this->child_page( '<!-- wp:breadcrumbs /-->' );
 		$this->go_to( get_permalink( $core ) );
 		$this->assertSame( '', Breadcrumb\render() );
+	}
+
+	/**
+	 * A Breadcrumbs block that rendered before <main> finished (in the
+	 * template, the header or a pattern) leaves no room for the automatic
+	 * trail.
+	 */
+	public function test_no_automatic_trail_after_a_template_breadcrumb(): void {
+		$page = $this->child_page( '<!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph -->' );
+		$this->go_to( get_permalink( $page ) );
+		$this->assertStringContainsString( 'aria-label="Breadcrumbs"', Breadcrumb\render() );
+
+		$this->assertStringContainsString( 'wp-block-breadcrumbs', do_blocks( '<!-- wp:breadcrumbs /-->' ) );
+		$this->assertSame( '', Breadcrumb\render() );
+	}
+
+	/**
+	 * A Breadcrumbs block inside a query loop belongs to one listed post, so
+	 * the page keeps its automatic trail.
+	 */
+	public function test_a_breadcrumb_in_a_query_loop_does_not_count(): void {
+		self::factory()->post->create_many( 2 );
+		$page = $this->child_page( '<!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph -->' );
+		$this->go_to( get_permalink( $page ) );
+
+		$loop = do_blocks( '<!-- wp:query {"queryId":1,"query":{"postType":"post","perPage":2,"inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:breadcrumbs /--><!-- /wp:post-template --></div><!-- /wp:query -->' );
+		$this->assertStringContainsString( 'wp-block-breadcrumbs', $loop );
+		$this->assertSame( 0, Breadcrumb\trail_state()->loop_depth );
+		$this->assertStringContainsString( 'aria-label="Breadcrumbs"', Breadcrumb\render() );
 	}
 }
