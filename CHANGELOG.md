@@ -18,6 +18,8 @@
   header as picking it in AWT Settings.
 - The Get started button in the Marketing header preset now links to /contact/ when you pick the
   preset in AWT Settings or the welcome wizard.
+- Turning a header icon on or off in AWT Settings no longer damages a header you edited in the Site
+  Editor.
 
 ## 2026.12.5 (2026-12-22)
 

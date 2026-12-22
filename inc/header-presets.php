@@ -323,10 +323,17 @@ function write_header_content( string $content ): bool {
 
 	if ( ! empty( $existing ) ) {
 		$post_data['ID'] = $existing[0]->ID;
-		$result          = wp_update_post( $post_data, true );
-	} else {
-		$result = wp_insert_post( $post_data, true );
 	}
+
+	// wp_insert_post() and wp_update_post() strip one level of slashes from
+	// what they are given, as if it came from a form. Block markup saved in the
+	// Site Editor writes `--` inside attributes as `\u002d\u002d`, so without
+	// wp_slash() a header icon switch turned "cds\u002d\u002dheader" into
+	// "cdsu002du002dheader", and the header lost its look the next time it
+	// was saved (reported 2026-12-22).
+	$result = ! empty( $existing )
+		? wp_update_post( wp_slash( $post_data ), true )
+		: wp_insert_post( wp_slash( $post_data ), true );
 
 	if ( is_wp_error( $result ) ) {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {

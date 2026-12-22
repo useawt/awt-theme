@@ -127,10 +127,14 @@ function apply_style_variation( string $slug ): bool {
 
 	if ( ! empty( $existing ) ) {
 		$post_data['ID'] = $existing[0]->ID;
-		$result          = wp_update_post( $post_data, true );
-	} else {
-		$result = wp_insert_post( $post_data, true );
 	}
+
+	// wp_insert_post() and wp_update_post() strip one level of slashes, so a
+	// quote or backslash in the JSON would be lost without wp_slash(). See
+	// write_header_content() in inc/header-presets.php.
+	$result = ! empty( $existing )
+		? wp_update_post( wp_slash( $post_data ), true )
+		: wp_insert_post( wp_slash( $post_data ), true );
 
 	if ( is_wp_error( $result ) ) {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
