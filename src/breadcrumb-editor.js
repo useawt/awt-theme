@@ -3,8 +3,11 @@
  *
  * Adds a "Breadcrumb" panel to the block editor's Document (Page/Post) settings
  * sidebar with:
- *   - a "Hide breadcrumb on this page" toggle bound to the `awt_hide_breadcrumb`
- *     post meta (registered server-side with show_in_rest), and
+ *   - a "Hide breadcrumb on this page" toggle bound to the
+ *     `awt_theme_hide_breadcrumb` post meta (registered server-side with
+ *     show_in_rest; it was `awt_hide_breadcrumb` before the prefix rename, and
+ *     this file kept the old name until 2026-12-22, so the toggle saved
+ *     nothing), and
  *   - a live preview of the trail the auto-emit will render for this post.
  *
  * Why a sidebar preview (not the canvas): the auto-emitted breadcrumb is a
@@ -28,7 +31,10 @@
 
 	const el = wp.element.createElement;
 	const __ = wp.i18n.__;
-	const META_KEY = 'awt_hide_breadcrumb';
+	const META_KEY = 'awt_theme_hide_breadcrumb';
+	// Blocks that draw a trail of their own; with one in the page, the
+	// automatic trail steps aside (TRAIL_BLOCKS in inc/breadcrumb-auto-emit.php).
+	const TRAIL_BLOCKS = ['awt/breadcrumb', 'core/breadcrumbs'];
 	const CFG = window.awtBreadcrumbPreview || {
 		homeText: 'Home',
 		globalEnabled: true,
@@ -119,7 +125,9 @@
 		return el(
 			'nav',
 			{
-				className: 'cds--breadcrumb',
+				// No slash after the last item, as on the page (the automatic
+				// trail sets noTrailingSlash).
+				className: 'cds--breadcrumb cds--breadcrumb--no-trailing-slash',
 				'aria-label': __('Breadcrumb preview', 'awt'),
 				style: { marginBlockStart: '0.75em' },
 			},
@@ -134,6 +142,15 @@
 		const editPost = wp.data.useDispatch('core/editor').editPost;
 		const hidden = !!(meta && meta[META_KEY]);
 		const crumbs = useTrail();
+		const ownTrail = wp.data.useSelect(function (select) {
+			const blocks = select('core/block-editor');
+			if (!blocks) {
+				return false;
+			}
+			return blocks.getClientIdsWithDescendants().some(function (id) {
+				return TRAIL_BLOCKS.indexOf(blocks.getBlockName(id)) !== -1;
+			});
+		}, []);
 
 		const children = [
 			el(wp.components.ToggleControl, {
@@ -157,7 +174,7 @@
 		];
 
 		// Preview / status area.
-		const willShow = CFG.globalEnabled && !hidden;
+		const willShow = CFG.globalEnabled && !hidden && !ownTrail;
 		let note;
 		if (!CFG.globalEnabled) {
 			note = __(
@@ -167,6 +184,11 @@
 		} else if (hidden) {
 			note = __(
 				'Hidden on this page. If shown, it would look like this:',
+				'awt'
+			);
+		} else if (ownTrail) {
+			note = __(
+				'This page has a breadcrumb block of its own, so the automatic one is hidden. If shown, it would look like this:',
 				'awt'
 			);
 		} else {

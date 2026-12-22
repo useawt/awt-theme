@@ -22,6 +22,10 @@
   Editor.
 - A page no longer shows two breadcrumb trails when it has a breadcrumb block of its own, AWT's or
   WordPress's, in its content, template or header.
+- Hide breadcrumb on this page, in the page settings, saves again and takes the breadcrumb off the
+  page.
+- The Breadcrumb panel in the page settings says when the page's own breadcrumb block hides the
+  automatic one.
 
 ## 2026.12.5 (2026-12-22)
 
