@@ -5328,6 +5328,21 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 }
 .cds--snippet--multi pre,
 .cds--snippet--single pre { margin: 0; }
+
+/* Carbon fades the end of the code. The code reads left to right on a
+ * right-to-left page too (`dir="ltr"` on the box, from the block's
+ * render.php), so its end is on the right there as well, but Carbon's
+ * `[dir='rtl']` rule fades the left: the start of every line. These are
+ * Carbon's own left-to-right values with enough weight to win over that rule.
+ * Not while the snippet has focus, when Carbon shows no fade. */
+.cds--snippet--single:not(:focus-within) .cds--snippet-container[dir='ltr'] {
+	mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+.cds--snippet--multi:not(:focus-within) .cds--snippet-container[dir='ltr'] {
+	mask-image:
+		linear-gradient(to right, #000 calc(100% - 2rem), transparent),
+		linear-gradient(to bottom, #000 calc(100% - 1rem), transparent);
+}
 .cds--snippet-button {
 	background: transparent;
 	border: 0;
