@@ -1130,6 +1130,15 @@ SVG;
 				return 'cds--table-header-label';
 			case 'visually-hidden':
 				return 'cds--visually-hidden';
+			case 'caption':
+			case 'head':
+			case 'row':
+			case 'header':
+			case 'body':
+			case 'cell':
+				// Carbon styles these by element; another design system can
+				// answer for them.
+				return '';
 			default:
 				$c = 'cds--data-table-container';
 				if ( ! empty( $v['stickyHeader'] ) ) {
