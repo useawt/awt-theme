@@ -12,6 +12,10 @@
 
 ## Unreleased
 
+### [A11y]
+
+- Striped rows in WordPress's Table block are readable in dark sections and the dark colour scheme.
+
 ### [Improvement]
 
 - Picking a header preset in the Site Editor now keeps the header bar's styling, and gives the same

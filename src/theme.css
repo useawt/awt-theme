@@ -5356,6 +5356,24 @@ caption.wp-element-caption {
 }
 
 /* ============================================================
+ * WordPress's Table block, Stripes style — zone-aware stripes
+ * ============================================================
+ *
+ * Core paints the striped rows and the table's bottom edge a fixed
+ * #f0f0f0. In a dark zone (cds--g90/g100 sections, the dark colour scheme)
+ * the text turns light and sat on that light stripe at 1.03:1 (reported by
+ * the AWT Premium session, 2026-12-23). Carbon's `--cds-layer` is #f4f4f4
+ * on white, next to core's colour, and the zone's own layer colour when
+ * dark. Core's four "subtle" stripe colours keep their own, more specific
+ * rules. `body` beats core's rule whichever stylesheet loads last. */
+body .wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: var(--cds-layer, #f4f4f4);
+}
+body .wp-block-table.is-style-stripes {
+	border-bottom-color: var(--cds-layer, #f4f4f4);
+}
+
+/* ============================================================
  * Link underlines — difference D6
  * ============================================================
  *
