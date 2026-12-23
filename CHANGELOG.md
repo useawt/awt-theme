@@ -26,6 +26,8 @@
   page.
 - The Breadcrumb panel in the page settings says when the page's own breadcrumb block hides the
   automatic one.
+- Search results pages show page links when the results fill more than one page.
+- Disabled Previous and Next arrows in pagination are greyed out.
 
 ## 2026.12.5 (2026-12-22)
 

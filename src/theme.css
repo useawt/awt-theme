@@ -4062,7 +4062,11 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
    number doesn't turn purple. */
 .cds--pagination-nav__page:visited { color: var(--cds-text-primary, #161616); }
 .cds--pagination-nav__page--current { background: var(--cds-layer-selected, #c6c6c6); font-weight: 600; }
-.cds--pagination-nav__page--disabled { color: var(--cds-text-disabled, #c6c6c6); pointer-events: none; }
+/* Two classes, to beat Carbon's own disabled rule: its colour,
+ * `rgba(var(--cds-text-secondary, #525252), .5)`, is not a valid colour, so
+ * the browser drops it and the arrow took the dark text colour of a working
+ * link. */
+.cds--pagination-nav__page.cds--pagination-nav__page--disabled { color: var(--cds-text-disabled, #c6c6c6); pointer-events: none; }
 .cds--pagination-nav__page--ellipsis { pointer-events: none; }
 .cds--pagination-nav__page:hover:not(.cds--pagination-nav__page--current):not(.cds--pagination-nav__page--disabled) { background: var(--cds-layer-hover-01, #e8e8e8); }
 .cds--pagination-nav__page:focus,
