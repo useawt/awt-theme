@@ -1008,9 +1008,8 @@ SVG;
 			case 'icon':
 				return 'cds--btn__icon';
 			default:
-				$kind      = in_array( $v['kind'] ?? 'primary', self::BUTTON_KINDS, true ) ? $v['kind'] ?? 'primary' : 'primary';
-				$size      = in_array( $v['size'] ?? 'lg', self::BUTTON_SIZES, true ) ? $v['size'] ?? 'lg' : 'lg';
-				$modifiers = array( $kind, $size );
+				list( $kind, $size ) = self::button_look( $v, 'lg' );
+				$modifiers           = array( $kind, $size );
 				if ( ! empty( $v['expressive'] ) ) {
 					$modifiers[] = 'expressive'; }
 				if ( ! empty( $v['icon_only'] ) ) {
@@ -1403,8 +1402,7 @@ SVG;
 	private function classes_menu_button( string $el, array $v ): string {
 		switch ( $el ) {
 			case 'trigger':
-				$kind = $v['kind'] ?? 'primary';
-				$size = $v['size'] ?? 'lg';
+				list( $kind, $size ) = self::button_look( $v, 'lg' );
 				return 'cds--btn cds--btn--' . $kind . ' cds--btn--' . $size . self::layout_size( $size ) . ' cds--menu-button__trigger';
 			case 'menu':
 				$alignment = $v['menuAlignment'] ?? 'bottom';
@@ -1448,8 +1446,7 @@ SVG;
 			case 'primary-button':
 				return 'cds--btn cds--btn--' . ( $danger ? 'danger' : 'primary' ) . ' cds--modal-primary-button';
 			case 'opener':
-				$kind = $v['kind'] ?? 'primary';
-				$sz   = $v['size'] ?? 'md';
+				list( $kind, $sz ) = self::button_look( $v, 'md' );
 				return 'cds--btn cds--btn--' . $kind . ' cds--btn--' . $sz . self::layout_size( $sz );
 			default:
 				$c = 'cds--modal cds--modal--' . $size;
@@ -1457,6 +1454,23 @@ SVG;
 					$c .= ' cds--modal--danger'; }
 				return $c;
 		}
+	}
+
+	/**
+	 * The kind and size of a Carbon button. One Carbon does not have, such as a
+	 * kind saved while another design system was active, has no style and would
+	 * draw as the browser's own button: it becomes primary, and the size the
+	 * block starts with.
+	 *
+	 * @param array  $v    Variant modifiers from the block's attributes.
+	 * @param string $size The size the block starts with.
+	 * @return string[] The kind and the size.
+	 */
+	private static function button_look( array $v, string $size ): array {
+		return array(
+			in_array( $v['kind'] ?? '', self::BUTTON_KINDS, true ) ? $v['kind'] : 'primary',
+			in_array( $v['size'] ?? '', self::BUTTON_SIZES, true ) ? $v['size'] : $size,
+		);
 	}
 
 	/**
