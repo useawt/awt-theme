@@ -320,7 +320,9 @@ select:-webkit-autofill {
 	padding-block: var(--cds-spacing-04, 0.75rem);
 }
 
-:is(.wp-block-post-comments-form, .wp-block-loginout) :is(input, textarea):not([class*="cds--"]):not([type="hidden"]):focus-visible,
+/* Fields only: the checkbox has its own ring below, and the submit button
+   theme.json's. */
+:is(.wp-block-post-comments-form, .wp-block-loginout) :is(input, textarea):not([class*="cds--"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus-visible,
 :is(.wp-block-archives, .wp-block-categories) select:focus-visible {
 	outline: 2px solid var(--cds-focus, #0f62fe);
 	outline-offset: 1px;
