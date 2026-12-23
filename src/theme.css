@@ -2411,6 +2411,8 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	outline-offset: -2px;
 }
 
+/* An item with a link is an `<a>`, the others a `<button>`: the last two
+ * declarations keep the link from looking different. */
 .cds--menu-button .cds--menu-item__button {
 	display: block;
 	inline-size: 100%;
@@ -2421,6 +2423,8 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	text-align: start;
 	cursor: pointer;
 	font: inherit;
+	letter-spacing: normal;
+	text-decoration: none;
 }
 
 /* Suppress the inner button's native focus ring — the li now owns the focus
