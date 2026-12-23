@@ -16,6 +16,13 @@
 
 - Striped rows in WordPress's Table block are readable in dark sections and the dark colour scheme.
 - A table in WordPress's Table block can be reached with the Tab key and scrolled with the arrow keys.
+- WordPress's Search block shows its field's edge when the button is inside the field.
+- The checkbox in WordPress's comment form is large enough to tap.
+
+### [Breaking]
+
+- WordPress's Search, Comments form, Login/out, Archives, Categories and Button blocks take Carbon's
+  look.
 
 ### [Improvement]
 

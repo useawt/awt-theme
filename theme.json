@@ -169,6 +169,32 @@
 			}
 		},
 		"elements": {
+			"button": {
+				"border": { "radius": "0", "width": "1px", "style": "solid", "color": "transparent" },
+				"color": {
+					"background": "var(--cds-button-primary, #0f62fe)",
+					"text": "var(--cds-text-on-color, #ffffff)"
+				},
+				"spacing": {
+					"padding": { "top": "calc(0.875rem - 3px)", "right": "63px", "bottom": "calc(0.875rem - 3px)", "left": "15px" }
+				},
+				"typography": {
+					"fontFamily": "inherit",
+					"fontSize": "var(--cds-body-compact-01-font-size, 0.875rem)",
+					"fontWeight": "400",
+					"letterSpacing": "0.16px",
+					"lineHeight": "var(--cds-body-compact-01-line-height, 1.28572)"
+				},
+				":hover": {
+					"color": { "background": "var(--cds-button-primary-hover, #0050e6)", "text": "var(--cds-text-on-color, #ffffff)" }
+				},
+				":active": {
+					"color": { "background": "var(--cds-button-primary-active, #002d9c)", "text": "var(--cds-text-on-color, #ffffff)" }
+				},
+				":focus-visible": {
+					"outline": { "color": "var(--cds-focus, #0f62fe)", "offset": "1px", "style": "solid", "width": "2px" }
+				}
+			},
 			"link": {
 				"color": { "text": "var(--cds-link-primary,#0f62fe)" }
 			},
