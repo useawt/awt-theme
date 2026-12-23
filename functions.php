@@ -53,6 +53,8 @@ require_once __DIR__ . '/inc/inserter-filter.php';
 require_once __DIR__ . '/inc/pattern-registry.php';
 // §4: per-page document-language override (meta + language_attributes filter).
 require_once __DIR__ . '/inc/page-language.php';
+// WordPress's Table block: a scrolling table can be reached by keyboard.
+require_once __DIR__ . '/inc/core-table.php';
 // What's new — release-notes panel + menu indicator (Stage 1 spec §6).
 require_once __DIR__ . '/inc/whats-new.php';
 require_once __DIR__ . '/inc/spread-the-word.php';

@@ -5349,10 +5349,17 @@ mark.has-inline-color {
  * unreadable (~1.6:1). Route captions through Carbon's secondary text
  * token instead — it resolves per zone (#525252 light / #c6c6c6 dark),
  * keeping WCAG 1.4.3 contrast in both schemes. Element + class
- * (0,1,1) outspecifies core's :root :where(...) (0,1,0). */
+ * (0,1,1) outspecifies core's :root :where(...) (0,1,0).
+ *
+ * The line height is Carbon's caption one. Captions inherited the reset's
+ * `line-height: 1` from <body>: 13px text on 13px lines, cramped once a
+ * caption wraps, and the letters overflowed the line, which made a Table
+ * block with a caption a 2px scroll area (axe `scrollable-region-focusable`,
+ * reported by the AWT Premium session, 2026-12-23; owner: all captions). */
 figcaption.wp-element-caption,
 caption.wp-element-caption {
 	color: var(--cds-text-secondary, #525252);
+	line-height: var(--cds-label-01-line-height, 1.33333);
 }
 
 /* ============================================================
@@ -5371,6 +5378,20 @@ body .wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
 }
 body .wp-block-table.is-style-stripes {
 	border-bottom-color: var(--cds-layer, #f4f4f4);
+}
+
+/* The Table block's figure scrolls sideways and inc/core-table.php gives it
+ * `tabindex="0"`, as the Data table's container has, so it gets the same
+ * focus ring, drawn inside so the scroll box does not clip it. */
+.wp-block-table:focus-visible {
+	outline: 2px solid var(--cds-focus, #0f62fe);
+	outline-offset: -2px;
+}
+
+@media (prefers-contrast: more) {
+	.wp-block-table:focus-visible {
+		outline-style: dotted;
+	}
 }
 
 /* ============================================================

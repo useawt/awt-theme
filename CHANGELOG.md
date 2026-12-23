@@ -15,6 +15,7 @@
 ### [A11y]
 
 - Striped rows in WordPress's Table block are readable in dark sections and the dark colour scheme.
+- A table in WordPress's Table block can be reached with the Tab key and scrolled with the arrow keys.
 
 ### [Improvement]
 
@@ -32,6 +33,7 @@
   automatic one.
 - Search results pages show page links when the results fill more than one page.
 - Disabled Previous and Next arrows in pagination are greyed out.
+- Captions under images and tables have more space between lines.
 
 ## 2026.12.5 (2026-12-22)
 
