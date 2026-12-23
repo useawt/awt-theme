@@ -5281,6 +5281,48 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
  * center the copy icon against the code text, and the horizontal padding that
  * makes it read as a chip rather than as run-on body text. */
 .cds--snippet--inline { display: inline-flex; align-items: center; padding: 0 0.5rem; gap: 0.25rem; }
+/* A long one wraps. Carbon keeps it on one line, so on a phone it ran past the
+ * edge and made the whole page scroll sideways. The limit has no weight, so
+ * WordPress's content width still wins where it sets one. */
+:where(.cds--snippet--inline) { max-inline-size: 100%; }
+.cds--snippet.cds--snippet--inline > code {
+	min-inline-size: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+/* Straight in a page, WordPress lines blocks up with the text by giving them
+ * automatic side margins, which do nothing on an inline box: the snippet sat
+ * at the edge of the page instead. There it is a row as wide as the text, in
+ * three columns: the code, the Copy button, and the space left over. The
+ * chip is drawn by `::before` across the first two, so it is still only as
+ * wide as its content. Carbon's `::before` here is a tooltip caret this block
+ * does not use; its z-index of 6000 counts in a grid too and would put the
+ * chip on top of the code. */
+.is-layout-constrained > .cds--snippet--inline {
+	display: grid;
+	grid-template-columns: minmax(0, max-content) auto 1fr;
+	gap: 0;
+	background: none;
+	cursor: auto;
+}
+.is-layout-constrained > .cds--snippet--inline::before {
+	position: static;
+	z-index: auto;
+	display: block;
+	grid-area: 1 / 1 / 2 / 3;
+	align-self: stretch;
+	inline-size: auto;
+	block-size: auto;
+	margin: -1px calc(-0.5rem - 1px);
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: var(--cds-layer-01, #f4f4f4);
+}
+.is-layout-constrained > .cds--snippet--inline > code { grid-area: 1 / 1; }
+.is-layout-constrained > .cds--snippet--inline > .awt-snippet-copy {
+	grid-area: 1 / 2;
+	margin-inline-start: 0.25rem;
+}
 /* Single-line snippet: flex row of (scrollable container, copy button).
  *
  * Earlier version put `overflow-x: auto` and `white-space: nowrap` on the

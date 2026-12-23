@@ -18,6 +18,7 @@
 - A table in WordPress's Table block can be reached with the Tab key and scrolled with the arrow keys.
 - WordPress's Search block shows its field's edge when the button is inside the field.
 - The checkbox in WordPress's comment form is large enough to tap.
+- A long inline Code snippet wraps instead of making the page scroll sideways on narrow screens.
 
 ### [Breaking]
 
@@ -41,6 +42,9 @@
 - Search results pages show page links when the results fill more than one page.
 - Disabled Previous and Next arrows in pagination are greyed out.
 - Captions under images and tables have more space between lines.
+- WordPress's Code, Preformatted and Verse blocks have more space between lines, and Code and
+  Preformatted use IBM Plex Mono.
+- An inline Code snippet placed straight in a page lines up with the text.
 
 ## 2026.12.5 (2026-12-22)
 

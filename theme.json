@@ -168,6 +168,17 @@
 				"left":   "var(--wp--preset--spacing--05)"
 			}
 		},
+		"blocks": {
+			"core/code": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--plex-mono)", "lineHeight": "1.5" }
+			},
+			"core/preformatted": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--plex-mono)", "lineHeight": "1.5" }
+			},
+			"core/verse": {
+				"typography": { "lineHeight": "1.5" }
+			}
+		},
 		"elements": {
 			"button": {
 				"border": { "radius": "0", "width": "1px", "style": "solid", "color": "transparent" },
