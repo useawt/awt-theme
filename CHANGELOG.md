@@ -19,6 +19,7 @@
 - WordPress's Search block shows its field's edge when the button is inside the field.
 - The checkbox in WordPress's comment form is large enough to tap.
 - A long inline Code snippet wraps instead of making the page scroll sideways on narrow screens.
+- Links to a part of the same page no longer scroll smoothly for visitors who prefer reduced motion.
 
 ### [Breaking]
 

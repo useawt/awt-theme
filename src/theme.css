@@ -858,8 +858,12 @@ b {
    Base document
    -------------------------------------------------------------------------- */
 
-html {
-	scroll-behavior: smooth;
+/* A link to a part of the same page scrolls there, except for a visitor who
+   asked for less motion: on a long page that is thousands of pixels going by. */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
 /* No font-family here. This rule matches light pages only, and at (0,1,1) a
