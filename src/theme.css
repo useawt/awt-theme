@@ -545,8 +545,12 @@ b {
 .awt-spacing-none + * { margin-block-start: 0 !important; }
 /* Children of a horizontal inline-set are laid out by the set's flex `gap`;
    suppress the per-block bottom margin there so it doesn't add vertical
-   space inside the row (matches the existing editor reset). */
-.awt-inline-set > [class*="awt-spacing-"] { margin-block-end: 0 !important; }
+   space inside the row (matches the existing editor reset). The same in a
+   feature grid, whose `gap` is the space between its tiles both ways: with
+   each tile's own margin on top of it, rows stood 16px further apart than
+   columns (owner, 2026-12-26: "yes, even it out"). */
+.awt-inline-set > [class*="awt-spacing-"],
+.awt-feature-grid > [class*="awt-spacing-"] { margin-block-end: 0 !important; }
 
 /* A section set wider than the content width has to be allowed to take the
    room. WordPress's constrained layout caps every ordinary child at the

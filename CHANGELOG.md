@@ -25,6 +25,8 @@
 
 - WordPress's Search, Comments form, Login/out, Archives, Categories and Button blocks take Carbon's
   look.
+- Cards in a Feature grid are as far apart between rows as between columns. The Spacing of a card no
+  longer adds to it.
 
 ### [Improvement]
 
@@ -46,6 +48,8 @@
 - WordPress's Code, Preformatted and Verse blocks have more space between lines, and Code and
   Preformatted use IBM Plex Mono.
 - An inline Code snippet placed straight in a page lines up with the text.
+- The cards in the Page: Documentation index pattern are links.
+- The icon and the button in the AWT: Empty state pattern are centered.
 
 ## 2026.12.5 (2026-12-22)
 

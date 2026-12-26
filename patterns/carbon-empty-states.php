@@ -11,7 +11,9 @@
  */
 ?>
 <!-- wp:awt/section {"paddingBlock":"10","maxWidth":"narrow"} -->
-<!-- wp:awt/icon {"iconName":"document","size":"32","decorative":true,"color":"text-secondary","align":"center"} /-->
+<!-- wp:awt/inline-set {"align":"center"} -->
+<!-- wp:awt/icon {"iconName":"document","size":"32","decorative":true,"color":"text-secondary"} /-->
+<!-- /wp:awt/inline-set -->
 
 <!-- wp:heading {"level":2,"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">No results yet</h2>
@@ -21,5 +23,7 @@
 <p class="has-text-align-center">There's nothing here yet. Create your first item to get started. You can always come back and edit later.</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:awt/inline-set {"align":"center"} -->
 <!-- wp:awt/button {"text":"Create new","kind":"primary","size":"md","href":"#","iconName":"add","iconPosition":"leading"} /-->
+<!-- /wp:awt/inline-set -->
 <!-- /wp:awt/section -->

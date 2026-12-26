@@ -21,7 +21,7 @@
 
 <!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:awt/tile {"clickable":true,"href":"/docs/getting-started"} -->
+<div class="wp-block-column"><!-- wp:awt/tile {"variant":"clickable","href":"/docs/getting-started"} -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Getting started</h3>
 <!-- /wp:heading -->
@@ -33,7 +33,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:awt/tile {"clickable":true,"href":"/docs/blocks"} -->
+<div class="wp-block-column"><!-- wp:awt/tile {"variant":"clickable","href":"/docs/blocks"} -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Block reference</h3>
 <!-- /wp:heading -->
@@ -45,7 +45,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:awt/tile {"clickable":true,"href":"/docs/patterns"} -->
+<div class="wp-block-column"><!-- wp:awt/tile {"variant":"clickable","href":"/docs/patterns"} -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Patterns</h3>
 <!-- /wp:heading -->

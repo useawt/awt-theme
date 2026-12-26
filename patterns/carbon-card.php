@@ -10,7 +10,7 @@
  * Inserter: yes
  */
 ?>
-<!-- wp:awt/tile {"clickable":false,"href":""} -->
+<!-- wp:awt/tile -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Card heading</h3>
 <!-- /wp:heading -->
@@ -19,5 +19,5 @@
 <p>Short supporting copy. Cards are containers for related content: group a heading, body, and one optional action.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:awt/link {"text":"Learn more","href":"#","iconName":"arrow--right","iconPosition":"trailing"} /-->
+<!-- wp:awt/link {"text":"Learn more","href":"#","iconName":"arrow--right"} /-->
 <!-- /wp:awt/tile -->
