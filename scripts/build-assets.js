@@ -41,7 +41,10 @@ const CSS = [
 	['src/editor-scope.css', 'assets/css/editor-scope.min.css'],
 ];
 
-const JS = [['src/breadcrumb-editor.js', 'assets/js/breadcrumb-editor.min.js']];
+const JS = [
+	['src/breadcrumb-editor.js', 'assets/js/breadcrumb-editor.min.js'],
+	['src/cover-editor.js', 'assets/js/cover-editor.min.js'],
+];
 
 /**
  * Run a local binary, letting its own diagnostics through to the terminal.

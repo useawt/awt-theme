@@ -22,6 +22,7 @@
 - A long word in an expandable Tile, a Tile group, a Notification, a Menu button or a Pricing tile's
   badge breaks instead of making the page scroll sideways on narrow screens.
 - Links to a part of the same page no longer scroll smoothly for visitors who prefer reduced motion.
+- Links and AWT blocks in WordPress's Cover block take colors that suit its background, light or dark.
 
 ### [Breaking]
 

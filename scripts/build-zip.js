@@ -71,6 +71,7 @@ const INCLUDE = [
 	'src/theme.css',
 	'src/editor-scope.css',
 	'src/breadcrumb-editor.js',
+	'src/cover-editor.js',
 	// The release changelog, written by scripts/release.js. Without it the
 	// "View version details" window on the Themes screen has nothing to show,
 	// because it reads this file rather than making a network call.
@@ -107,6 +108,7 @@ const ALLOWED_SOURCES = [
 	'src/theme.css',
 	'src/editor-scope.css',
 	'src/breadcrumb-editor.js',
+	'src/cover-editor.js',
 ];
 
 /**

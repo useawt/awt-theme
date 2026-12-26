@@ -55,6 +55,8 @@ require_once __DIR__ . '/inc/pattern-registry.php';
 require_once __DIR__ . '/inc/page-language.php';
 // WordPress's Table block: a scrolling table can be reached by keyboard.
 require_once __DIR__ . '/inc/core-table.php';
+// WordPress's Cover block: links and AWT blocks are readable on it.
+require_once __DIR__ . '/inc/core-cover.php';
 // What's new — release-notes panel + menu indicator (Stage 1 spec §6).
 require_once __DIR__ . '/inc/whats-new.php';
 require_once __DIR__ . '/inc/spread-the-word.php';
@@ -375,12 +377,12 @@ function custom_css(): string {
  *
  * With it, the three cases above measure 10.59:1, 13.76:1 and 10.59:1.
  *
- * @return string Declarations, e.g. `--wp--preset--color--text-secondary:var(--cds-text-secondary);`, or ''.
+ * @return string[] Slugs of the palette colors that follow.
  */
-function palette_scope_declarations(): string {
+function palette_scope_slugs(): array {
 	$resolved = DesignSystem\Registry::get_active()->get_resolved_palette();
 	if ( empty( $resolved ) ) {
-		return '';
+		return array();
 	}
 
 	$theme_data = \WP_Theme_JSON_Resolver::get_theme_data()->get_settings();
@@ -396,7 +398,7 @@ function palette_scope_declarations(): string {
 
 	$owner_css = custom_css() . "\n" . wp_get_custom_css();
 
-	$out = '';
+	$out = array();
 	foreach ( (array) $palette as $entry ) {
 		$slug = (string) ( $entry['slug'] ?? '' );
 		if ( ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
@@ -413,6 +415,19 @@ function palette_scope_declarations(): string {
 		if ( preg_match( '/--wp--preset--color--' . preg_quote( $slug, '/' ) . '\s*:/', $owner_css ) ) {
 			continue;
 		}
+		$out[] = $slug;
+	}
+	return $out;
+}
+
+/**
+ * The declarations that point those palette colors at their tokens.
+ *
+ * @return string Declarations, e.g. `--wp--preset--color--text-secondary:var(--cds-text-secondary);`, or ''.
+ */
+function palette_scope_declarations(): string {
+	$out = '';
+	foreach ( palette_scope_slugs() as $slug ) {
 		$out .= '--wp--preset--color--' . $slug . ':var(--cds-' . $slug . ');';
 	}
 	return $out;
