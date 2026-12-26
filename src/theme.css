@@ -2548,6 +2548,12 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	align-items: center;
 }
 
+/* A description is typed in a box of several lines, so its line breaks show. */
+.cds--tooltip__content,
+.cds--toggletip-content > p {
+	white-space: pre-line;
+}
+
 /* Carbon's trigger is a bare 16px icon button. Pad it to a 24px target so it
  * meets WCAG 2.5.8 (Target Size, minimum). */
 .cds--toggletip-button {
