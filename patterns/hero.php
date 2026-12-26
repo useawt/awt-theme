@@ -3,7 +3,7 @@
  * Title: AWT: Hero
  * Slug: awt/hero
  * Design system: *
- * Description: A centered hero with an eyebrow, headline, short text and a primary button.
+ * Description: A centered hero with an eyebrow, headline, short text and a primary button. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section, header
  * Keywords: hero, headline, marketing, banner
  * Block Types: core/post-content

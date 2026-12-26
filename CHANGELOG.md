@@ -54,6 +54,7 @@
 - The icon and the button in the AWT: Empty state pattern are centered.
 - The heading levels in the AWT page: Documentation index and AWT page: Pricing patterns follow each
   other, and the link in the AWT: Card pattern says where it goes.
+- Patterns with the page's main heading in them say which template goes with them.
 
 ## 2026.12.5 (2026-12-22)
 

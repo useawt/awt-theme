@@ -3,7 +3,7 @@
  * Title: AWT page: Documentation index
  * Slug: awt/page-docs-index
  * Design system: *
- * Description: A starter documentation home page with cards linking to each section.
+ * Description: A starter documentation home page with cards linking to each section. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, docs, documentation, knowledge base
  * Block Types: core/post-content

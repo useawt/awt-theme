@@ -3,7 +3,7 @@
  * Title: AWT page: Documentation article
  * Slug: awt/page-docs-article
  * Design system: *
- * Description: A starter documentation article with an intro and body sections.
+ * Description: A starter documentation article with an intro and body sections. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, docs, article, documentation
  * Block Types: core/post-content

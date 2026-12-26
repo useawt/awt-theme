@@ -3,7 +3,7 @@
  * Title: AWT page: About
  * Slug: awt/page-about
  * Design system: *
- * Description: A starter About page with an intro and a Team grid.
+ * Description: A starter About page with an intro and a Team grid. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, about, team, story
  * Block Types: core/post-content

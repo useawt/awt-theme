@@ -3,7 +3,7 @@
  * Title: AWT page: FAQ
  * Slug: awt/page-faq
  * Design system: *
- * Description: Starter FAQ page: a heading, an intro, a question-and-answer accordion and a call to action.
+ * Description: Starter FAQ page: a heading, an intro, a question-and-answer accordion and a call to action. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, faq, frequently asked questions
  * Block Types: core/post-content

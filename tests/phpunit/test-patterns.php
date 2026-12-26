@@ -53,6 +53,23 @@ class Test_Patterns extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A pattern with the page's main heading in it says which template goes with
+	 * it. Every other one prints the page title as a second main heading.
+	 *
+	 * @dataProvider pattern_files
+	 * @param string $file Pattern file.
+	 */
+	public function test_pattern_with_main_heading_names_the_template( string $file ): void {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local file.
+		$source = (string) file_get_contents( $file );
+		if ( ! str_contains( $source, '<!-- wp:heading {"level":1' ) ) {
+			$this->expectNotToPerformAssertions();
+			return;
+		}
+		$this->assertMatchesRegularExpression( '/^ \* Description: .*"Page without title" template/m', $source );
+	}
+
+	/**
 	 * A pattern that says it works under every design system carries no
 	 * Carbon class name or variable in its content.
 	 *

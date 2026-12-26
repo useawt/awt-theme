@@ -3,7 +3,7 @@
  * Title: AWT page: Contact
  * Slug: awt/page-contact
  * Design system: *
- * Description: A starter Contact page with an intro and a contact form.
+ * Description: A starter Contact page with an intro and a contact form. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, contact, form, message
  * Block Types: core/post-content

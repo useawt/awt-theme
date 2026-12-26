@@ -3,7 +3,7 @@
  * Title: AWT page: Legal
  * Slug: awt/page-legal
  * Design system: *
- * Description: A starter for terms, privacy or accessibility statement pages, with a last-updated date.
+ * Description: A starter for terms, privacy or accessibility statement pages, with a last-updated date. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, legal, terms of service, privacy, accessibility statement
  * Block Types: core/post-content

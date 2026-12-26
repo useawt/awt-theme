@@ -3,7 +3,7 @@
  * Title: AWT page: Pricing
  * Slug: awt/page-pricing
  * Design system: *
- * Description: A starter Pricing page with a pricing table, an FAQ accordion and a call to action.
+ * Description: A starter Pricing page with a pricing table, an FAQ accordion and a call to action. Pair it with the "Page without title" template: it has the page's main heading.
  * Categories: awt-theme-section
  * Keywords: page, pricing, plans, tiers
  * Block Types: core/post-content
