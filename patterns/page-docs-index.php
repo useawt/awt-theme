@@ -22,8 +22,8 @@
 <!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:awt/tile {"variant":"clickable","href":"/docs/getting-started"} -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Getting started</h3>
+<!-- wp:heading {"fontSize":"heading-04"} -->
+<h2 class="wp-block-heading has-heading-04-font-size">Getting started</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -34,8 +34,8 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:awt/tile {"variant":"clickable","href":"/docs/blocks"} -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Block reference</h3>
+<!-- wp:heading {"fontSize":"heading-04"} -->
+<h2 class="wp-block-heading has-heading-04-font-size">Block reference</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -46,8 +46,8 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:awt/tile {"variant":"clickable","href":"/docs/patterns"} -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Patterns</h3>
+<!-- wp:heading {"fontSize":"heading-04"} -->
+<h2 class="wp-block-heading has-heading-04-font-size">Patterns</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

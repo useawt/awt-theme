@@ -19,5 +19,5 @@
 <p>Short supporting copy. Cards are containers for related content: group a heading, body, and one optional action.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:awt/link {"text":"Learn more","href":"#","iconName":"arrow--right"} /-->
+<!-- wp:awt/link {"text":"Read about this topic","href":"#","iconName":"arrow--right"} /-->
 <!-- /wp:awt/tile -->

@@ -18,6 +18,10 @@
 <!-- wp:paragraph {"align":"center"} -->
 <p class="has-text-align-center">Three editions. Pick the one that fits your team today; upgrade or downgrade any time.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">Choose a plan</h2>
+<!-- /wp:heading -->
 <!-- /wp:awt/section -->
 
 <!-- wp:pattern {"slug":"awt/pricing-table"} /-->

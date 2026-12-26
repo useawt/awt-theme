@@ -50,8 +50,10 @@
 - WordPress's Code, Preformatted and Verse blocks have more space between lines, and Code and
   Preformatted use IBM Plex Mono.
 - An inline Code snippet placed straight in a page lines up with the text.
-- The cards in the Page: Documentation index pattern are links.
+- The cards in the AWT page: Documentation index pattern are links.
 - The icon and the button in the AWT: Empty state pattern are centered.
+- The heading levels in the AWT page: Documentation index and AWT page: Pricing patterns follow each
+  other, and the link in the AWT: Card pattern says where it goes.
 
 ## 2026.12.5 (2026-12-22)
 
