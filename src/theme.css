@@ -1097,6 +1097,13 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
 	overflow: visible;
 }
 
+/* Editor canvas: a link's icon in Carbon's icon color, as on the page. Carbon
+   colors the page's SVG with `fill`; the editor draws a mask in the text color
+   instead, which is the link's blue. */
+.editor-styles-wrapper .cds--side-nav__icon {
+	color: var(--cds-icon-secondary, #525252);
+}
+
 /* Narrow screens: a persistent side-nav steps aside entirely.
 
    Two things are wrong with letting Carbon handle this on its own. First,
