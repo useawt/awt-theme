@@ -2359,8 +2359,11 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	outline-offset: -3px;
 }
 
+/* No wider than the space it is in: a long word in the label breaks instead of
+ * pushing the button off a phone. */
 .cds--menu-button {
 	display: inline-block;
+	max-inline-size: 100%;
 }
 
 /* Trigger button — Carbon's base button stacks vertically by default in our
@@ -2375,6 +2378,7 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.5rem;
+	overflow-wrap: anywhere;
 }
 
 /* Carbon's compiled CSS sets `min-inline-size: 12rem` on the trigger — keep
@@ -3148,6 +3152,9 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	letter-spacing: 0.32px;
 	border-radius: 0.125rem;
 	text-transform: uppercase;
+	/* On a phone a long badge breaks instead of leaving the tile. */
+	max-inline-size: calc(100% - 2 * var(--cds-spacing-05, 1rem));
+	overflow-wrap: anywhere;
 }
 
 .awt-pricing-tile__tier-name {
@@ -3506,8 +3513,17 @@ a.cds--btn--ghost:visited:active {
 	justify-content: space-between;
 	gap: 0.5rem;
 }
+/* Long words, 320px: a flex child is no narrower than its longest word, so a
+ * long one pushed the chevron off the tile and the page scrolled sideways
+ * (reported 2026-12-26). `anywhere` counts the breaks in that width too. */
 .cds--tile__summary-text {
 	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+/* The browser gives a <fieldset> the width of its longest word at least, so a
+ * long one in a tile pushed the whole group off a phone. */
+.cds--tile-group {
+	min-inline-size: 0;
 }
 .cds--tile__chevron {
 	/* Carbon's compiled `.cds--tile__chevron` rule is `position: absolute;
@@ -3982,6 +3998,9 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	display: flex;
 	flex-wrap: wrap;
 	padding: 0.9375rem 0;
+	/* Inherited by the title and the text, which are flex children: a long
+	 * word breaks instead of pushing them off a phone. */
+	overflow-wrap: anywhere;
 }
 
 .cds--inline-notification__title,
