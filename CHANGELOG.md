@@ -51,6 +51,7 @@
   automatic one.
 - Search results pages show page links when the results fill more than one page.
 - Disabled Previous and Next arrows in pagination are greyed out.
+- WordPress's buttons keep the color picked for them in Styles when the mouse is over them.
 - Captions under images and tables have more space between lines.
 - WordPress's Details, Table, Quote, File, Latest Posts, Latest Comments, Categories, Archives, Page List
   and RSS blocks have more space between lines.

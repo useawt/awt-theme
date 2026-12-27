@@ -448,6 +448,20 @@ a[href^="tel:"] :where(:dir(rtl)),
 	outline-offset: 1px;
 }
 
+/* WordPress's buttons under the mouse and pressed. theme.json's button color
+   reads this variable, so only that color changes. One the owner picks in
+   Styles takes its place and stays as picked, as one picked on a single button
+   does. As `:hover` in theme.json, Carbon's blue came back under the mouse of
+   a purple button (reported by the AWT Premium session; owner: keep the picked
+   color, 2026-12-27). */
+:where(.wp-element-button, .wp-block-button__link):hover {
+	--awt-button-background: var(--cds-button-primary-hover, #0050e6);
+}
+
+:where(.wp-element-button, .wp-block-button__link):active {
+	--awt-button-background: var(--cds-button-primary-active, #002d9c);
+}
+
 /* WordPress's Button block, Outline style: Carbon's tertiary button, the
    outlined one, in place of core's 2px box in the text colour, with the
    primary's size. Colours an author picked stay theirs. */
