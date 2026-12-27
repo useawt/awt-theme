@@ -53,6 +53,7 @@
   Preformatted use IBM Plex Mono.
 - An inline Code snippet placed straight in a page lines up with the text.
 - The cards in the AWT page: Documentation index pattern are links.
+- The table in the AWT: Pricing table pattern no longer touches the pricing tiles above it.
 - Line breaks in the description of a Toggletip or Tooltip show.
 - The icon and the button in the AWT: Empty state pattern are centered.
 - The heading levels in the AWT page: Documentation index and AWT page: Pricing patterns follow each

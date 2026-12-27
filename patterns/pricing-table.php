@@ -89,7 +89,7 @@ $dt_attrs = wp_json_encode(
 );
 ?>
 <!-- wp:awt/section {"paddingBlock":"09","maxWidth":"content","ariaLabel":"Pricing"} -->
-<!-- wp:columns -->
+<!-- wp:columns {"awtSpacing":"07"} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:awt/pricing-tile {"tierName":"Essentials","price":"$49","pricePeriod":"/month","description":"Get started with the core feature set. Ideal for small teams and side projects.","ctaText":"Choose Essentials","ctaKind":"tertiary"} /--></div>
 <!-- /wp:column -->
