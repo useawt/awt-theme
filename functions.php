@@ -277,6 +277,23 @@ function reroot_scope( string $css, array $family ): string {
 }
 
 /**
+ * The `@charset`, `@import` and `@layer` lines a stylesheet opens with, and any
+ * comments and spaces among them.
+ *
+ * A font address can hold semicolons (`wght@400;700`), so a line ends at the
+ * first one outside quotes and `url()`. A line that reaches a `{` first is a
+ * rule, or misses its semicolon, and is left where it is.
+ *
+ * @param string $css The stylesheet.
+ * @return string The start of `$css`, or '' when it opens with something else.
+ */
+function leading_imports( string $css ): string {
+	$comment = '/\*.*?\*/';
+	$line    = '@(?:charset|import|layer)\b(?:"[^"]*"|\'[^\']*\'|url\(\s*[^"\'\s][^)]*\)|[^;"\'{])*+;';
+	return preg_match( '~^(?:\s++|' . $comment . '|' . $line . ')++~is', $css, $found ) ? $found[0] : '';
+}
+
+/**
  * The site's Custom CSS, re-rooted for the editor canvas.
  *
  * On the front end the colour overrides are keyed to the scope classes
@@ -287,14 +304,19 @@ function reroot_scope( string $css, array $family ): string {
  * Which family is active is the same answer the scope tokens use, from
  * `editor_scheme()`. A scheme the site pins, or the author has chosen on the
  * site, applies that family alone. **"Follow the desktop" means the author is
- * a visitor like any other** — so the light family applies as before and the
- * dark family goes behind `prefers-color-scheme`, exactly as
- * `editor_scope_css()` does for the tokens it emits.
+ * a visitor like any other**, so each family goes behind the
+ * `prefers-color-scheme` it belongs to.
  *
  * Getting that last case wrong is what made a dark desktop unusable for
  * authoring: the tokens went dark, the site's own backgrounds stayed light,
  * and the canvas showed near-white text on a near-white page (found on a live
- * site, 2026-09-18).
+ * site, 2026-09-18). The light family stayed outside the media query until
+ * 2026-12-27, so a color set for the light themes and not for the dark ones
+ * still reached a dark canvas. `editor_scope_css()` can leave its light tokens
+ * outside, because its dark block sets every one of them again.
+ *
+ * `@import` works only ahead of every rule and never inside a media query, so
+ * the imports at the top (`leading_imports()`) stay in front of both copies.
  *
  * **The original selectors are kept too, after the re-rooted copy.** A section
  * with its own theme (awt/section `themeScope`) carries a scope class in the
@@ -317,11 +339,14 @@ function editor_custom_css( string $css, string $site_cs ): string {
 		$rerooted = reroot_scope( $css, $dark );
 	} elseif ( $site_cs === 'light' ) {
 		$rerooted = reroot_scope( $css, $light );
+	} elseif ( reroot_scope( $css, array_merge( $light, $dark ) ) === $css ) {
+		$rerooted = $css;
 	} else {
-		$dark_css = reroot_scope( $css, $dark );
-		$rerooted = $dark_css === ''
-			? reroot_scope( $css, $light )
-			: reroot_scope( $css, $light ) . '@media (prefers-color-scheme: dark){' . $dark_css . '}';
+		$imports  = leading_imports( $css );
+		$rules    = substr( $css, strlen( $imports ) );
+		$rerooted = $imports
+			. '@media not all and (prefers-color-scheme: dark){' . reroot_scope( $rules, $light ) . '}'
+			. '@media (prefers-color-scheme: dark){' . reroot_scope( $rules, $dark ) . '}';
 	}
 
 	if ( $rerooted === $css ) {
