@@ -52,6 +52,7 @@
 - Search results pages show page links when the results fill more than one page.
 - Disabled Previous and Next arrows in pagination are greyed out.
 - Captions under images and tables have more space between lines.
+- WordPress's Details block has more space between lines.
 - WordPress's Code, Preformatted and Verse blocks have more space between lines, and Code and
   Preformatted use IBM Plex Mono.
 - An inline Code snippet placed straight in a page lines up with the text.
@@ -69,6 +70,7 @@
   text, and the spaces and lines in the header, Select, Tabs, Tiles and WordPress's buttons and
   checkboxes are on the correct side.
 - The Custom CSS field in AWT Settings reads left to right on right-to-left sites.
+- The last step of the welcome wizard shows your choices by the names you picked them by.
 
 ## 2026.12.5 (2026-12-22)
 
