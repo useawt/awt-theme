@@ -1374,13 +1374,18 @@ div:has(.cds--header) ~ .awt-breadcrumb-region {
  * ordered list's `start`/`reversed`/`type` attributes keep working — while
  * the indent and item spacing match the AWT List block above, and the
  * line-height matches body copy (theme.json's 1.5). Each nested list is its
- * own List block carrying .wp-block-list, so nesting indents naturally. */
+ * own List block carrying .wp-block-list, so nesting indents naturally.
+ *
+ * The line height weighs one element, so one set in Styles wins. The padding
+ * does not: core pads a list with a background color, and would win too. */
 
 ul.wp-block-list,
 ol.wp-block-list {
 	padding-inline-start: 1.5rem;
-	line-height: 1.5;
 	list-style: revert;
+}
+:is(ul, ol):where(.wp-block-list) {
+	line-height: 1.5;
 }
 
 .wp-block-list > li {
