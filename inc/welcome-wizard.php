@@ -305,15 +305,23 @@ function render_step_0(): void {
 	step_nav_buttons( 0, false );
 }
 
-/** Step 1 — Style variation + site light/dark appearance. */
-function render_step_1(): void {
-	$variation          = (string) ( Settings\get( 'welcome.choices.styleVariation' ) ?? '' );
-	$site_scheme        = (string) ( Settings\get( 'site.colorScheme' ) ?? 'default' );
-	$appearance_options = array(
+/**
+ * The Site appearance choices, as step 1 offers them and the recap names them.
+ *
+ * @return array<string, string>
+ */
+function appearance_options(): array {
+	return array(
 		'default' => __( 'Default (follows the visitor\'s device setting)', 'awt' ),
 		'light'   => __( 'Always light', 'awt' ),
 		'dark'    => __( 'Always dark', 'awt' ),
 	);
+}
+
+/** Step 1 — Style variation + site light/dark appearance. */
+function render_step_1(): void {
+	$variation   = (string) ( Settings\get( 'welcome.choices.styleVariation' ) ?? '' );
+	$site_scheme = (string) ( Settings\get( 'site.colorScheme' ) ?? 'default' );
 	?>
 	<h2><?php esc_html_e( 'Style & appearance', 'awt' ); ?></h2>
 	<?php
@@ -329,7 +337,7 @@ function render_step_1(): void {
 		<p class="awt-field-help"><?php esc_html_e( '"Default" follows each visitor\'s device, or the light/dark toggle if your header has one.', 'awt' ); ?></p>
 		<fieldset style="margin-block: 1em;">
 			<legend class="screen-reader-text"><?php esc_html_e( 'Site appearance', 'awt' ); ?></legend>
-			<?php foreach ( $appearance_options as $value => $label ) : ?>
+			<?php foreach ( appearance_options() as $value => $label ) : ?>
 				<label style="display:block; margin-block-end:0.5em;">
 					<input type="radio" name="siteColorScheme" value="<?php echo esc_attr( $value ); ?>" <?php checked( $site_scheme, $value ); ?> />
 					<?php echo esc_html( $label ); ?>
@@ -403,7 +411,12 @@ function render_step_4(): void {
 	step_nav_buttons( 4 );
 }
 
-/** Step 5 — Done (recap + onward links). */
+/**
+ * Step 5 — Done (recap + onward links).
+ *
+ * The recap names each choice as its step did. The names come from the active
+ * design system, and a choice it does not know shows as it was saved.
+ */
 function render_step_5(): void {
 	$choices       = (array) ( Settings\get( 'welcome.choices' ) ?? array() );
 	$style         = (string) ( $choices['styleVariation'] ?? '' );
@@ -411,6 +424,8 @@ function render_step_5(): void {
 	$logo_url      = (string) Settings\get( 'identity.logoUrl' );
 	$site_scheme   = (string) ( Settings\get( 'site.colorScheme' ) ?? 'default' );
 	$completed     = (bool) Settings\get( 'welcome.completed' );
+	$style_name    = StyleVariations\variation_metadata()[ $style ]['label'] ?? $style;
+	$preset_name   = HeaderPresets\preset_metadata()[ $header_preset ]['label'] ?? $header_preset;
 	?>
 	<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display of the setup-complete notice flag. ?>
 	<?php if ( isset( $_GET['awt_done'] ) || $completed ) : ?>
@@ -424,15 +439,15 @@ function render_step_5(): void {
 	<table class="form-table" role="presentation">
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Style variation', 'awt' ); ?></th>
-			<td><?php echo $style ? '<code>' . esc_html( $style ) . '</code>' : '<em>' . esc_html__( 'Theme default', 'awt' ) . '</em>'; ?></td>
+			<td><?php echo $style ? esc_html( $style_name ) : '<em>' . esc_html__( 'Theme default', 'awt' ) . '</em>'; ?></td>
 		</tr>
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Site appearance', 'awt' ); ?></th>
-			<td><?php echo esc_html( ucfirst( $site_scheme ) ); ?></td>
+			<td><?php echo esc_html( appearance_options()[ $site_scheme ] ?? $site_scheme ); ?></td>
 		</tr>
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Header preset', 'awt' ); ?></th>
-			<td><?php echo $header_preset ? '<code>' . esc_html( $header_preset ) . '</code>' : '<em>' . esc_html__( 'Default (Marketing)', 'awt' ) . '</em>'; ?></td>
+			<td><?php echo $header_preset ? esc_html( $preset_name ) : '<em>' . esc_html__( 'Default (Marketing)', 'awt' ) . '</em>'; ?></td>
 		</tr>
 		<tr>
 			<?php
