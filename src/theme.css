@@ -2740,6 +2740,15 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	margin-block-start: 1rem;
 }
 
+/* WordPress's Details block in a form, for help with a field. It has no space
+ * of its own, so the next label sat against it, and its lines were as high as
+ * the letters. The space and line height an author sets are inline and win. */
+.cds--form > .wp-block-details,
+.editor-styles-wrapper .cds--form > .block-editor-block-list__layout > .wp-block-details {
+	margin-block-end: 1rem;
+	line-height: 1.5;
+}
+
 /* --------------------------------------------------------------------------
    Inline buttons in the dogfood demo sit on the same row.
    -------------------------------------------------------------------------- */
@@ -5946,6 +5955,13 @@ html body .cds--link {
 .cds--link:focus:not(.cds--link--disabled),
 a:not([class*="cds--"]):focus-visible,
 .cds--tag.awt-tag--link:focus-visible {
+	outline: 2px solid var(--cds-focus, #0f62fe);
+	outline-offset: 1px;
+}
+
+/* The summary of WordPress's Details block had the browser's own ring too. No
+ * weight, so another design system's focus style wins. */
+:where(.wp-block-details > summary:focus-visible) {
 	outline: 2px solid var(--cds-focus, #0f62fe);
 	outline-offset: 1px;
 }

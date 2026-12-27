@@ -26,6 +26,7 @@
 - WordPress's Cover block keeps the colors picked for it in dark mode.
 - Phone numbers in links read in the correct order on right-to-left sites (Arabic, Hebrew).
 - Arabic letters stay joined in small text.
+- WordPress's Details block has a clear outline when it has keyboard focus.
 
 ### [Breaking]
 
