@@ -56,11 +56,19 @@ select:-webkit-autofill {
 /* A phone number has no letters in it to say which way it reads, so a
    right-to-left page set "+46 70 123" as "123 70 46+". `plaintext` lets the
    text decide: a number alone reads from left to right, and a link with words
-   in it keeps the direction of its words. The text of a Button is in a span,
-   which has to say it for itself. (Same report.) */
+   in it keeps the direction of its words. It is not inherited, and the text can
+   be further in, in a Button's span or a heading in a clickable Tile. (Same
+   report.) */
 a[href^="tel:"]:where(:dir(rtl)),
-a[href^="tel:"] > span:where(:dir(rtl)) {
+a[href^="tel:"] :where(:dir(rtl)) {
 	unicode-bidi: plaintext;
+}
+
+/* A heading that reads from left to right would also start on the left. It
+   starts where the page's other text does, or as the author aligned it. */
+:where(a[href^="tel:"]:dir(rtl), a[href^="tel:"] :dir(rtl)) {
+	text-align: -webkit-match-parent;
+	text-align: match-parent;
 }
 
 /* --------------------------------------------------------------------------
@@ -2240,6 +2248,11 @@ html.awt-header-collapsed .cds--header__nav.awt-nav-open {
 	transform: translateX(0);
 	visibility: visible;
 	transition: transform 0.11s cubic-bezier(0.2, 0, 1, 0.9);
+}
+/* Carbon's short line between the site name and the menu. In the panel it stood
+ * at the edge, halfway down. */
+html.awt-header-collapsed .cds--header__nav::before {
+	display: none;
 }
 html.awt-header-collapsed .cds--header__nav .cds--header__menu-bar {
 	flex-direction: column;
