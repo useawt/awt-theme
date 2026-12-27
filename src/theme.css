@@ -2535,6 +2535,7 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 	color: var(--cds-text-inverse, #ffffff);
 	border-radius: 2px;
 	font-size: var(--cds-body-01-font-size, 0.875rem);
+	line-height: var(--cds-body-01-line-height, 1.42857);
 	max-inline-size: 18rem;
 	min-inline-size: 8rem;
 	z-index: 9000;
@@ -5596,6 +5597,13 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	text-align: start;
 	padding: 0.5rem 1rem;
 	font-weight: 600;
+	line-height: var(--cds-heading-02-line-height, 1.5);
+}
+
+/* A sortable column's name sits in a button, whose reset takes away the line
+ * height the other column names get from Carbon. */
+.cds--table-header-label {
+	line-height: var(--cds-heading-compact-01-line-height, 1.28572);
 }
 
 /* Sticky header. Carbon's real sticky-header reflows the table into flex
@@ -5697,9 +5705,19 @@ caption.wp-element-caption {
 
 /* WordPress's Details block inherited the reset's `line-height: 1` too, so a
  * summary that wraps was as cramped (owner: "yes" to before and after,
- * 2026-12-27). Only the element counts here: it beats the reset and loses to a
- * line height set in Styles or by another design system. */
-details:where(.wp-block-details) {
+ * 2026-12-27). So were a Table's cells, a Quote's source, a File's name, and
+ * the lists WordPress makes, the excerpts under Latest posts included (owner:
+ * "yes" the same day). Only the element counts here: it beats the reset and
+ * loses to a line height set in Styles or by another design system. A page
+ * list in a Navigation is a menu and keeps its height.
+ *
+ * The editor always showed 1.5, which WordPress sets on the canvas. */
+details:where(.wp-block-details),
+figure:where(.wp-block-table),
+blockquote:where(.wp-block-quote),
+div:where(.wp-block-file),
+ul:where(.wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-rss, .wp-block-page-list:not(.wp-block-navigation *)),
+:is(ol, div):where(.wp-block-latest-comments) {
 	line-height: 1.5;
 }
 

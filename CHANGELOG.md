@@ -52,7 +52,9 @@
 - Search results pages show page links when the results fill more than one page.
 - Disabled Previous and Next arrows in pagination are greyed out.
 - Captions under images and tables have more space between lines.
-- WordPress's Details block has more space between lines.
+- WordPress's Details, Table, Quote, File, Latest Posts, Latest Comments, Categories, Archives, Page List
+  and RSS blocks have more space between lines.
+- The Tooltip, and the title and column names of a Data table, have more space between lines.
 - WordPress's Code, Preformatted and Verse blocks have more space between lines, and Code and
   Preformatted use IBM Plex Mono.
 - An inline Code snippet placed straight in a page lines up with the text.
