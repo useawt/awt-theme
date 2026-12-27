@@ -1886,7 +1886,7 @@ CSS;
 		<tr>
 			<th scope="row"><label for="awt-cc-css"><?php esc_html_e( 'Custom CSS', 'awt' ); ?></label></th>
 			<td>
-				<textarea id="awt-cc-css" name="customCss" class="code" rows="14"><?php echo esc_textarea( (string) $css ); ?></textarea>
+				<textarea id="awt-cc-css" name="customCss" class="code" dir="ltr" rows="14"><?php echo esc_textarea( (string) $css ); ?></textarea>
 				<p style="margin-block-start: 0.5em;">
 					<button type="button" class="button button-secondary" id="awt-insert-color-example"><?php esc_html_e( 'Insert color customization example', 'awt' ); ?></button>
 				</p>

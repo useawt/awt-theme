@@ -41,6 +41,29 @@ select:-webkit-autofill {
 }
 
 /* --------------------------------------------------------------------------
+   Arabic, Hebrew and other right-to-left languages.
+   -------------------------------------------------------------------------- */
+
+/* Arabic script joins its letters, and Carbon's type puts up to 0.32px between
+   the letters of small text, the Hero's eyebrow a tenth of its size: the joins
+   come apart. No letter spacing for the languages written in it, whichever rule
+   set it, so with `!important`. Hebrew does not join its letters. (Reported by
+   the AWT Premium session, 2026-12-27.) */
+:is(:lang(ar), :lang(ary), :lang(arz), :lang(azb), :lang(ckb), :lang(fa), :lang(haz), :lang(ks), :lang(ps), :lang(sd), :lang(skr), :lang(ug), :lang(ur)) {
+	letter-spacing: normal !important;
+}
+
+/* A phone number has no letters in it to say which way it reads, so a
+   right-to-left page set "+46 70 123" as "123 70 46+". `plaintext` lets the
+   text decide: a number alone reads from left to right, and a link with words
+   in it keeps the direction of its words. The text of a Button is in a span,
+   which has to say it for itself. (Same report.) */
+a[href^="tel:"]:where(:dir(rtl)),
+a[href^="tel:"] > span:where(:dir(rtl)) {
+	unicode-bidi: plaintext;
+}
+
+/* --------------------------------------------------------------------------
    Form controls that no block rendered.
 
    Not everything on a page comes from a block. WordPress's password form is
@@ -348,7 +371,8 @@ select:-webkit-autofill {
 	flex: none;
 	inline-size: 1.5rem;
 	block-size: 1.5rem;
-	margin: 0 var(--cds-spacing-03, 0.5rem) 0 0;
+	margin: 0;
+	margin-inline-end: var(--cds-spacing-03, 0.5rem);
 }
 
 :is(.wp-block-post-comments-form, .wp-block-loginout) input[type="checkbox"]:focus-visible {
@@ -420,7 +444,8 @@ select:-webkit-autofill {
    primary's size. Colours an author picked stay theirs. */
 .wp-block-button.is-style-outline > .wp-block-button__link {
 	border-width: 1px;
-	padding: calc(0.875rem - 3px) 63px calc(0.875rem - 3px) 15px;
+	padding-block: calc(0.875rem - 3px);
+	padding-inline: 15px 63px;
 }
 
 .wp-block-button.is-style-outline > .wp-block-button__link:not(.has-text-color) {
@@ -1891,6 +1916,13 @@ li.cds--side-nav__item > a.cds--side-nav__link {
 	max-inline-size: 12rem;
 	flex: 0 0 auto;
 }
+/* Carbon's 1rem before the name and 2rem after it, which it writes for a
+ * left-to-right page only. Below its `md` breakpoint both sides are 1rem. */
+@media (min-width: 42rem) {
+	a.cds--header__name:where(:dir(rtl)) {
+		padding: 0 1rem 0 2rem;
+	}
+}
 /* The last thing to give way, and only once everything else has.
  *
  * Carbon's header is one flex row and assumes a short product name; a logo is
@@ -1914,6 +1946,9 @@ li.cds--side-nav__item > a.cds--side-nav__link {
 	max-inline-size: min(12rem, 100%);
 	object-fit: contain;
 	object-position: left center;
+}
+.awt-header-collapsed .cds--header__logo:where(:dir(rtl)) {
+	object-position: right center;
 }
 .cds--header__logo + .cds--header__name--text,
 .cds--header__logo + .cds--header__name--prefix {
@@ -2178,8 +2213,8 @@ html.awt-header-measuring .cds--header * {
 	transition: none !important;
 }
 
-/* The nav becomes Carbon's SideNav: a 16rem panel fixed to the left edge,
- * full height below the 3rem header bar, sliding in from the left
+/* The nav becomes Carbon's SideNav: a 16rem panel fixed to the start edge,
+ * full height below the 3rem header bar, sliding in from that side
  * (translateX(-100%) -> 0) with Carbon's own .11s easing. */
 html.awt-header-collapsed .cds--header__nav {
 	display: block; /* override Carbon's mobile display:none so it can slide */
@@ -2196,6 +2231,10 @@ html.awt-header-collapsed .cds--header__nav {
 	transform: translateX(-100%);
 	visibility: hidden;
 	transition: transform 0.11s cubic-bezier(0.2, 0, 1, 0.9), visibility 0s linear 0.11s;
+}
+/* On a right-to-left page the panel is at the right edge and waits past it. */
+html.awt-header-collapsed .cds--header__nav:where(:dir(rtl)) {
+	transform: translateX(100%);
 }
 html.awt-header-collapsed .cds--header__nav.awt-nav-open {
 	transform: translateX(0);
@@ -2509,8 +2548,9 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 /* caret on the edge facing the trigger */
 .cds--tooltip__content[data-placement^="top"]::after    { inset-block-end: -0.1875rem; inset-inline-start: 50%; margin-inline-start: -0.25rem; }
 .cds--tooltip__content[data-placement^="bottom"]::after  { inset-block-start: -0.1875rem; inset-inline-start: 50%; margin-inline-start: -0.25rem; }
-.cds--tooltip__content[data-placement^="left"]::after    { inset-inline-end: -0.1875rem; inset-block-start: 50%; margin-block-start: -0.25rem; }
-.cds--tooltip__content[data-placement^="right"]::after   { inset-inline-start: -0.1875rem; inset-block-start: 50%; margin-block-start: -0.25rem; }
+/* "left" and "right" are sides of the screen, the same on a right-to-left page */
+.cds--tooltip__content[data-placement^="left"]::after    { right: -0.1875rem; inset-block-start: 50%; margin-block-start: -0.25rem; }
+.cds--tooltip__content[data-placement^="right"]::after   { left: -0.1875rem; inset-block-start: 50%; margin-block-start: -0.25rem; }
 /* start/end variants nudge the caret toward that edge instead of the centre */
 .cds--tooltip__content[data-placement$="-start"]::after  { inset-inline-start: 0.75rem; margin-inline-start: 0; }
 .cds--tooltip__content[data-placement$="-end"]::after    { inset-inline-start: auto; inset-inline-end: 0.75rem; margin-inline-start: 0; }
@@ -2526,12 +2566,14 @@ html.awt-header-collapsed .admin-bar .awt-header-nav__overlay.awt-nav-open {
 }
 .editor-styles-wrapper .cds--tooltip__content[data-placement^="top"]    { inset-block-end: calc(100% + 0.5rem); inset-inline-start: 50%; transform: translateX(-50%); }
 .editor-styles-wrapper .cds--tooltip__content[data-placement^="bottom"] { inset-block-start: calc(100% + 0.5rem); inset-inline-start: 50%; transform: translateX(-50%); }
+.editor-styles-wrapper .cds--tooltip__content[data-placement^="top"]:where(:dir(rtl)),
+.editor-styles-wrapper .cds--tooltip__content[data-placement^="bottom"]:where(:dir(rtl)) { transform: translateX(50%); }
 .editor-styles-wrapper .cds--tooltip__content[data-placement="top-start"],
 .editor-styles-wrapper .cds--tooltip__content[data-placement="bottom-start"] { inset-inline-start: 0; transform: none; }
 .editor-styles-wrapper .cds--tooltip__content[data-placement="top-end"],
 .editor-styles-wrapper .cds--tooltip__content[data-placement="bottom-end"]   { inset-inline-start: auto; inset-inline-end: 0; transform: none; }
-.editor-styles-wrapper .cds--tooltip__content[data-placement="left"]    { inset-inline-end: calc(100% + 0.5rem); inset-block-start: 50%; transform: translateY(-50%); }
-.editor-styles-wrapper .cds--tooltip__content[data-placement="right"]   { inset-inline-start: calc(100% + 0.5rem); inset-block-start: 50%; transform: translateY(-50%); }
+.editor-styles-wrapper .cds--tooltip__content[data-placement="left"]    { right: calc(100% + 0.5rem); inset-block-start: 50%; transform: translateY(-50%); }
+.editor-styles-wrapper .cds--tooltip__content[data-placement="right"]   { left: calc(100% + 0.5rem); inset-block-start: 50%; transform: translateY(-50%); }
 
 /* --------------------------------------------------------------------------
    Toggletip — Carbon's click-not-hover tooltip. The block mirrors Carbon's
@@ -3466,6 +3508,10 @@ a.cds--btn--ghost:visited:active {
 	border-color: var(--cds-border-interactive, #0f62fe);
 	box-shadow: inset 3px 0 0 0 var(--cds-border-interactive, #0f62fe);
 }
+.cds--tile--selectable.cds--tile--is-selected:where(:dir(rtl)),
+.cds--tile-input:checked + .cds--tile--selectable:where(:dir(rtl)) {
+	box-shadow: inset -3px 0 0 0 var(--cds-border-interactive, #0f62fe);
+}
 
 /* Carbon reveals the checkmark from `.cds--tile--is-selected`, a class its React
  * layer adds. A native radio has no such class, so the same two declarations are
@@ -3810,7 +3856,8 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	inline-size: var(--cds-layout-size-height-local, 1.5rem);
 	block-size: var(--cds-layout-size-height-local, 1.5rem);
 	padding: 0;
-	margin: 0 0 0 0.125rem;
+	margin: 0;
+	margin-inline-start: 0.125rem;
 	background: transparent;
 	border: 0;
 	border-radius: 50%;
@@ -4186,16 +4233,6 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	transform: rotate(-90deg);
 }
 
-/* The closed angle, restated. Carbon marks both angles `rtl:ignore`, but the
- * right-to-left build of the block CSS flips them anyway (270deg closed), so a
- * closed arrow pointed up on a right-to-left site, and with the open rule above
- * it spun a full circle on opening. This file has no right-to-left build, so
- * these angles hold in both directions. Two classes, to beat Carbon's one; the
- * open rule above still wins on its four. */
-.cds--accordion__heading > .cds--accordion__arrow {
-	transform: rotate(-270deg);
-}
-
 /* Carbon animates that turn over 110ms and has no reduced-motion rule for it.
  * Two classes, to beat Carbon's one-class transition whichever file loads last. */
 @media (prefers-reduced-motion: reduce) {
@@ -4336,7 +4373,8 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	-webkit-appearance: none;
 	inline-size: 100%;
 	block-size: 2.5rem;
-	padding: 0 2rem 0 1rem;
+	padding-block: 0;
+	padding-inline: 1rem 2rem;
 	border: 0;
 	border-block-end: 1px solid var(--cds-border-strong, #8d8d8d);
 	background: var(--cds-field-01, #f4f4f4);
@@ -4521,15 +4559,25 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
  * button's inline size — keeps each segment the same width as Carbon's
  * reference. `.cds--content-switcher` prefix lifts specificity to (0,3,2)
  * to beat Carbon's `.cds--content-switcher:not(.cds--content-switcher
- * --icon-only) .cds--content-switcher-btn:first-child` rule (0,3,1). */
+ * --icon-only) .cds--content-switcher-btn:first-child` rule (0,3,1).
+ *
+ * `--awt-end-cap` is how far into the first segment its edge is drawn: from the
+ * left, or on a right-to-left page from the right. The last one's is the
+ * opposite. The hover and focus rules below read it too. */
+.cds--content-switcher {
+	--awt-end-cap: 1px;
+}
+.cds--content-switcher:where(:dir(rtl)) {
+	--awt-end-cap: -1px;
+}
 .cds--content-switcher .cds--content-switcher-btn:first-child {
-	box-shadow: inset 1px 0 0 0 #161616;
+	box-shadow: inset var(--awt-end-cap) 0 0 0 #161616;
 	border-start-start-radius: 0.25rem;
 	border-end-start-radius: 0.25rem;
 }
 
 .cds--content-switcher .cds--content-switcher-btn:last-child {
-	box-shadow: inset -1px 0 0 0 #161616;
+	box-shadow: inset calc(-1 * var(--awt-end-cap)) 0 0 0 #161616;
 	border-start-end-radius: 0.25rem;
 	border-end-end-radius: 0.25rem;
 }
@@ -4720,19 +4768,19 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 				inset 0 -1px 0 0 #161616;
 }
 
-/* First-child also needs the left edge repainted (the wrapper outline's
- * left side was drawn there). Stacks left + top + bottom shadows. */
+/* First-child also needs its outer edge repainted (the wrapper outline's
+ * side was drawn there). Stacks side + top + bottom shadows. */
 .cds--content-switcher .cds--content-switcher-btn:first-child:hover:not(.cds--content-switcher--selected),
 .cds--content-switcher .cds--content-switcher-btn:first-child:not(.cds--content-switcher--selected):active {
-	box-shadow: inset 1px 0 0 0 #161616,
+	box-shadow: inset var(--awt-end-cap) 0 0 0 #161616,
 				inset 0 1px 0 0 #161616,
 				inset 0 -1px 0 0 #161616;
 }
 
-/* Last-child needs the right edge repainted. */
+/* Last-child needs the edge at the other end repainted. */
 .cds--content-switcher .cds--content-switcher-btn:last-child:hover:not(.cds--content-switcher--selected),
 .cds--content-switcher .cds--content-switcher-btn:last-child:not(.cds--content-switcher--selected):active {
-	box-shadow: inset -1px 0 0 0 #161616,
+	box-shadow: inset calc(-1 * var(--awt-end-cap)) 0 0 0 #161616,
 				inset 0 1px 0 0 #161616,
 				inset 0 -1px 0 0 #161616;
 }
@@ -4782,7 +4830,7 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 
 .cds--content-switcher .cds--content-switcher-btn:first-child:not(.cds--content-switcher--selected):focus,
 .cds--content-switcher .cds--content-switcher-btn:first-child:not(.cds--content-switcher--selected):focus-visible {
-	box-shadow: inset 1px 0 0 0 #161616,
+	box-shadow: inset var(--awt-end-cap) 0 0 0 #161616,
 				inset 0 1px 0 0 #161616,
 				inset 0 -1px 0 0 #161616,
 				inset 0 0 0 2px var(--cds-focus, #0f62fe),
@@ -4791,7 +4839,7 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 
 .cds--content-switcher .cds--content-switcher-btn:last-child:not(.cds--content-switcher--selected):focus,
 .cds--content-switcher .cds--content-switcher-btn:last-child:not(.cds--content-switcher--selected):focus-visible {
-	box-shadow: inset -1px 0 0 0 #161616,
+	box-shadow: inset calc(-1 * var(--awt-end-cap)) 0 0 0 #161616,
 				inset 0 1px 0 0 #161616,
 				inset 0 -1px 0 0 #161616,
 				inset 0 0 0 2px var(--cds-focus, #0f62fe),
@@ -5132,6 +5180,9 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	   shadow, so the edge carries on down. */
 	box-shadow: inset -1px 0 0 0 var(--cds-border-subtle, #e0e0e0);
 }
+.cds--tabs--vertical > .awt-tabs__strip:where(:dir(rtl)) {
+	box-shadow: inset 1px 0 0 0 var(--cds-border-subtle, #e0e0e0);
+}
 @media (min-width: 66rem) {
 	.cds--tabs--vertical > .awt-tabs__strip {
 		grid-column: span 4;
@@ -5180,6 +5231,9 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 	border-inline: none;
 	box-shadow: inset 3px 0 0 0 var(--cds-border-interactive, #0f62fe);
 }
+.cds--tabs--vertical .cds--tab--list > .cds--tabs__nav-item:has( .cds--tabs__nav-item--selected ):where(:dir(rtl)) {
+	box-shadow: inset -3px 0 0 0 var(--cds-border-interactive, #0f62fe);
+}
 /* Carbon leaves the open tab alone on hover — its hover rule excludes the
    selected item. That exclusion is a `:not()` on a class our <li> never
    carries, so the rule reaches our open tab and would grey out its indicator.
@@ -5187,6 +5241,9 @@ body.editor-styles-wrapper .wp-block-awt-icon   + .wp-block-awt-icon {
 .cds--tabs.cds--tabs--vertical .cds--tab--list > .cds--tabs__nav-item:has( .cds--tabs__nav-item--selected ):not( .cds--tabs__nav-item--disabled ):not( .cds--tabs__nav-item--hover-off ):hover {
 	background-color: var(--cds-layer-01, #f4f4f4);
 	box-shadow: inset 3px 0 0 0 var(--cds-border-interactive, #0f62fe);
+}
+.cds--tabs.cds--tabs--vertical .cds--tab--list > .cds--tabs__nav-item:has( .cds--tabs__nav-item--selected ):not( .cds--tabs__nav-item--disabled ):not( .cds--tabs__nav-item--hover-off ):hover:where(:dir(rtl)) {
+	box-shadow: inset -3px 0 0 0 var(--cds-border-interactive, #0f62fe);
 }
 
 /* Carbon's `.cds--tabs .cds--tabs__nav-link` rule already provides the

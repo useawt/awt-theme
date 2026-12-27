@@ -24,6 +24,8 @@
 - Links to a part of the same page no longer scroll smoothly for visitors who prefer reduced motion.
 - Links and AWT blocks in WordPress's Cover block take colors that suit its background, light or dark.
 - WordPress's Cover block keeps the colors picked for it in dark mode.
+- Phone numbers in links read in the correct order on right-to-left sites (Arabic, Hebrew).
+- Arabic letters stay joined in small text.
 
 ### [Breaking]
 
@@ -59,6 +61,10 @@
 - The heading levels in the AWT page: Documentation index and AWT page: Pricing patterns follow each
   other, and the link in the AWT: Card pattern says where it goes.
 - Patterns with the page's main heading in them say which template goes with them.
+- On right-to-left sites, the phone menu slides in from the right, a Tooltip's arrow points at its
+  text, and the spaces and lines in the header, Select, Tabs, Tiles and WordPress's buttons and
+  checkboxes are on the correct side.
+- The Custom CSS field in AWT Settings reads left to right on right-to-left sites.
 
 ## 2026.12.5 (2026-12-22)
 

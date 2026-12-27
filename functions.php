@@ -57,6 +57,8 @@ require_once __DIR__ . '/inc/page-language.php';
 require_once __DIR__ . '/inc/core-table.php';
 // WordPress's Cover block: links and AWT blocks are readable on it.
 require_once __DIR__ . '/inc/core-cover.php';
+// Right-to-left sites: what the stylesheets cannot do on their own.
+require_once __DIR__ . '/inc/right-to-left.php';
 // What's new — release-notes panel + menu indicator (Stage 1 spec §6).
 require_once __DIR__ . '/inc/whats-new.php';
 require_once __DIR__ . '/inc/spread-the-word.php';
