@@ -10,23 +10,31 @@
  * bad the other way round (reported by the AWT Premium session, 2026-12-26).
  *
  * The box around the Cover's content gets the light or the dark scope class,
- * the pair a Section's "Light" and "Dark" use. Only what is drawn with the
- * design system's tokens changes. These stay as they were:
+ * the pair a Section's "Light" and "Dark" use. The scope class also sets a
+ * background, a text color and the palette, and these stay as they were
+ * (`content_css()`):
  *
- * - The Cover itself. Its overlay can be a palette color, and those follow
- *   the scope they are in (`palette_scope_css()`), so a class on the Cover
- *   would turn a black overlay white.
- * - The Cover's own text, and any color the author picked in it: the box
- *   inherits both (`content_css()`). A heading picked in white from the
- *   palette would turn black otherwise.
+ * - The Cover's own text, and any color the author picked in it. A heading
+ *   picked in white from the palette would turn black otherwise.
  * - What is on a background of its own that the author picked, such as a white
- *   Group in a dark Cover: it has the page's colors (`own_background_css()`).
+ *   Group in a dark Cover: it has the colors around the Cover
+ *   (`own_background_css()`).
  *
  * A color picked for something on a Tile or a filled Section does follow the
  * scope, because the background it is on does.
  *
- * A light Cover whose overlay is a palette color that turns dark with the
- * page is left alone: the page's own links suit it in both schemes.
+ * The Cover itself gets the site's light scope where the page can be light or
+ * dark (owner, 2026-12-26). Palette colors follow the scope they are in
+ * (`palette_scope_css()`), and a photo and WordPress's white or black do not:
+ * on a dark page a black palette overlay turned light grey under white text,
+ * 1.1:1, and a heading picked in white turned black on a dark photo. With the
+ * light scope the whole Cover looks as it does on a light page, which is also
+ * how WordPress tells light from dark: by the palette's light values.
+ *
+ * Not on a site that is always light or always dark, nor in a Section with a
+ * theme of its own: nothing changes there, and its author has seen the Cover
+ * as it is. A light Cover whose overlay is a palette color that is dark there
+ * is left alone.
  *
  * `src/cover-editor.js` does the same in the editor.
  *
@@ -41,8 +49,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** On a Cover that keeps its light-page colors, beside the light scope class. */
+const COVER_CLASS = 'awt-cover';
+
 /** On the box around a Cover's content, beside the scope class. */
 const CONTENT_CLASS = 'awt-cover-content';
+
+/** The scope classes. */
+const SCOPE_CLASSES = array( 'cds--white', 'cds--g10', 'cds--g90', 'cds--g100' );
+
+/**
+ * Whether pages of this site can be light for one visitor and dark for another.
+ */
+function scheme_varies(): bool {
+	$settings = \AWT\Theme\color_scheme_settings();
+	return $settings['honorSystemPreference'] || $settings['allowVisitorOverride'];
+}
 
 /**
  * Palette colors that are light on a light page and dark on a dark one, such
@@ -78,29 +100,35 @@ function palette_as( string $value ): string {
 }
 
 /**
- * The rules for the box around the content.
+ * The rules for a Cover and the box around its content.
  *
- * The scope class sets a background, a text color, a color scheme and the
- * palette there, and the Cover's own have to stay. The blocks that draw a
- * background from the tokens take the palette of the scope again.
+ * On the Cover, the scope class sets a background and a text color it must not
+ * have: WordPress's white and black are given back, at the weight of one class,
+ * so a color set for the Cover in Styles or in CSS still wins.
+ *
+ * On the box it sets a background, a text color, a color scheme and the
+ * palette, and the Cover's own have to stay. The blocks that draw a background
+ * from the tokens take the palette of the scope again.
  *
  * @return string CSS.
  */
 function content_css(): string {
 	$box = '.' . CONTENT_CLASS;
-	return $box . '{background-color:transparent;color:inherit;color-scheme:inherit;' . palette_as( 'inherit' ) . '}'
+	return '.' . COVER_CLASS . '{background-color:transparent;color:#fff}'
+		. '.' . COVER_CLASS . ':where(.is-light){color:#000}'
+		. $box . '{background-color:transparent;color:inherit;color-scheme:inherit;' . palette_as( 'inherit' ) . '}'
 		. $box . ' :is(.wp-block-awt-tile,.wp-block-awt-pricing-tile,.wp-block-awt-modal,.awt-section[style*="background"]){'
 		. palette_as( 'var(--cds-%s)' ) . '}';
 }
 
 /**
- * The rules that give the page's colors back to anything in a Cover with a
- * background the author picked.
+ * The rules that give the colors around the content back to anything in a Cover
+ * with a background the author picked.
  *
  * A custom property cannot be read from further out than the nearest element
- * that sets it, so every real scope (the page, a Section with its own theme)
- * also keeps its tokens under a second name, which the Cover's content does
- * not change. The tokens of Carbon's AI, chat and code highlighting styles are
+ * that sets it, so every real scope (the page, a Section with its own theme,
+ * the Cover) also keeps its tokens under a second name, which the Cover's
+ * content does not change. The tokens of Carbon's AI, chat and code highlighting styles are
  * left out: no AWT block draws with them.
  *
  * @param string $root A selector for the page itself, when it carries no scope
@@ -120,12 +148,18 @@ function own_background_css( string $root = '' ): string {
 	if ( '' === $keep ) {
 		return '';
 	}
+	// Which of the Site Logo's two versions shows goes with the scope too
+	// (theme.css, "Site Logo light/dark swap").
+	foreach ( array( 'logo-light', 'logo-dark' ) as $logo ) {
+		$keep .= '--awt-page-' . $logo . ':var(--awt-' . $logo . ');';
+		$back .= '--awt-' . $logo . ':var(--awt-page-' . $logo . ');';
+	}
 	return ( '' === $root ? '' : $root . ',' ) . ':is(.cds--white,.cds--g10,.cds--g90,.cds--g100):not(.' . CONTENT_CLASS . '){' . $keep . '}'
 		. '.' . CONTENT_CLASS . ' .has-background{' . $back . palette_as( 'var(--cds-%s)' ) . '}';
 }
 
 /**
- * Give the box around a Cover's content the scope its background asks for.
+ * Give a Cover and the box around its content their scopes.
  *
  * @param string $html  The block's rendered HTML.
  * @param array  $block The parsed block.
@@ -133,24 +167,32 @@ function own_background_css( string $root = '' ): string {
  */
 function content_scope( string $html, array $block ): string {
 	$tags = new \WP_HTML_Tag_Processor( $html );
-	if ( ! $tags->next_tag( array( 'class_name' => 'wp-block-cover' ) ) ) {
+	if ( ! $tags->next_tag( array( 'class_name' => 'wp-block-cover' ) ) || ! $tags->set_bookmark( 'cover' ) ) {
 		return $html;
 	}
-	$classes = (string) $tags->get_attribute( 'class' );
 	// An author's own scope class on the Cover already decides.
-	if ( preg_match( '/(^|\s)cds--(white|g10|g90|g100)(\s|$)/', $classes ) ) {
-		return $html;
+	foreach ( SCOPE_CLASSES as $scope_class ) {
+		if ( $tags->has_class( $scope_class ) ) {
+			return $html;
+		}
 	}
+	$scopes  = \AWT\Theme\theme_scopes();
+	$varies  = scheme_varies();
 	$light   = (bool) $tags->has_class( 'is-light' );
 	$overlay = $block['attrs']['overlayColor'] ?? '';
-	if ( $light && '' !== $overlay && in_array( $overlay, page_colors(), true ) ) {
+	if ( ! $varies && $light && '' !== $overlay && in_array( $overlay, page_colors(), true ) ) {
 		return $html;
 	}
 	if ( ! $tags->next_tag( array( 'class_name' => 'wp-block-cover__inner-container' ) ) ) {
 		return $html;
 	}
 	$tags->add_class( CONTENT_CLASS );
-	$tags->add_class( 'cds--' . \AWT\Theme\theme_scopes()[ $light ? 'light' : 'dark' ] );
+	$tags->add_class( 'cds--' . $scopes[ $light ? 'light' : 'dark' ] );
+	$has_box = $tags->next_tag( array( 'class_name' => 'has-background' ) );
+	if ( $varies && $tags->seek( 'cover' ) ) {
+		$tags->add_class( COVER_CLASS );
+		$tags->add_class( 'cds--' . $scopes['light'] );
+	}
 
 	// Only a page with a Cover carries the rules. A block theme renders its
 	// blocks before the head, so they are printed there, after the scope classes.
@@ -161,7 +203,7 @@ function content_scope( string $html, array $block ): string {
 	wp_enqueue_style( 'awt-cover' );
 
 	// About 25 KB before compression, so only where such a box is.
-	if ( $tags->next_tag( array( 'class_name' => 'has-background' ) ) ) {
+	if ( $has_box ) {
 		if ( ! wp_style_is( 'awt-cover-boxes', 'registered' ) ) {
 			wp_register_style( 'awt-cover-boxes', false, array( 'awt-cover' ), \AWT\Theme\AWT_THEME_VERSION );
 			wp_add_inline_style( 'awt-cover-boxes', own_background_css() );
@@ -173,6 +215,42 @@ function content_scope( string $html, array $block ): string {
 }
 
 add_filter( 'render_block_core/cover', __NAMESPACE__ . '\\content_scope', 10, 2 );
+
+/**
+ * In a Section with a theme of its own, Covers take the Section's palette.
+ *
+ * A block is rendered before the Section around it, so what `content_scope()`
+ * added for the page is taken off again here.
+ *
+ * @param string $html  The Section's rendered HTML.
+ * @param array  $block The parsed block.
+ * @return string The HTML.
+ */
+function in_themed_section( string $html, array $block ): string {
+	if ( 'inherit' === ( $block['attrs']['themeScope'] ?? 'inherit' ) || false === strpos( $html, COVER_CLASS ) ) {
+		return $html;
+	}
+	$tags  = new \WP_HTML_Tag_Processor( $html );
+	$alone = array_map( static fn( string $slug ): string => 'has-' . $slug . '-background-color', page_colors() );
+	while ( $tags->next_tag( array( 'class_name' => COVER_CLASS ) ) ) {
+		$light = $tags->has_class( 'is-light' );
+		foreach ( array( COVER_CLASS, ...SCOPE_CLASSES ) as $name ) {
+			$tags->remove_class( $name );
+		}
+		if ( ! $light || ! $tags->next_tag( array( 'class_name' => 'wp-block-cover__background' ) ) ) {
+			continue;
+		}
+		$overlay = preg_split( '/\s+/', (string) $tags->get_attribute( 'class' ) );
+		if ( array_intersect( $alone, $overlay ) && $tags->next_tag( array( 'class_name' => CONTENT_CLASS ) ) ) {
+			foreach ( array( CONTENT_CLASS, ...SCOPE_CLASSES ) as $name ) {
+				$tags->remove_class( $name );
+			}
+		}
+	}
+	return $tags->get_updated_html();
+}
+
+add_filter( 'render_block_awt/section', __NAMESPACE__ . '\\in_themed_section', 10, 2 );
 
 // The same rules in the editor canvas, after the scope classes and the palette
 // (functions.php adds those at the default priority).
@@ -200,7 +278,7 @@ add_action(
 		wp_enqueue_script(
 			'awt-cover-editor',
 			get_template_directory_uri() . $rel,
-			array( 'wp-hooks', 'wp-compose', 'wp-element' ),
+			array( 'wp-hooks', 'wp-compose', 'wp-element', 'wp-data', 'wp-block-editor' ),
 			(string) filemtime( $path ),
 			true
 		);
@@ -210,6 +288,7 @@ add_action(
 				array(
 					'scopes'     => \AWT\Theme\theme_scopes(),
 					'pageColors' => page_colors(),
+					'varies'     => scheme_varies(),
 				)
 			) . ';',
 			'before'

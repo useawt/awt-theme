@@ -2,9 +2,10 @@
 /**
  * Links and AWT blocks in WordPress's Cover block suit its background.
  *
- * The box around the content carries the light or the dark scope class; the
- * Cover itself, its text and the colors picked in it stay as they were. What
- * that looks like is measured in awt-blocks, tests/e2e/cover-colors.spec.js.
+ * The box around the content carries the light or the dark scope class, and the
+ * Cover the light one where pages can be light or dark, so its palette colors
+ * stay the same in both. What that looks like is measured in awt-blocks,
+ * tests/e2e/cover-colors.spec.js.
  *
  * @package AWT\Theme
  */
@@ -15,6 +16,8 @@ declare( strict_types = 1 );
  * What the theme's filter puts on a Cover's content.
  *
  * @covers \AWT\Theme\CoreCover\content_scope
+ * @covers \AWT\Theme\CoreCover\in_themed_section
+ * @covers \AWT\Theme\CoreCover\scheme_varies
  * @covers \AWT\Theme\CoreCover\content_css
  * @covers \AWT\Theme\CoreCover\own_background_css
  * @covers \AWT\Theme\CoreCover\page_colors
@@ -35,6 +38,7 @@ class Test_Core_Cover extends WP_UnitTestCase {
 	public function tear_down(): void {
 		$this->forget_styles();
 		\AWT\Theme\Settings\set( 'welcome.choices.styleVariation', '' );
+		\AWT\Theme\Settings\set( 'site.colorScheme', 'default' );
 		parent::tear_down();
 	}
 
@@ -78,14 +82,66 @@ class Test_Core_Cover extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Dark unless WordPress marks it light, and the Cover itself is untouched.
+	 * The scope classes on the Covers themselves, in order.
+	 *
+	 * @param string $html Rendered HTML.
+	 * @return string[] One entry per Cover.
+	 */
+	private function covers( string $html ): array {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		$out  = array();
+		while ( $tags->next_tag( array( 'class_name' => 'wp-block-cover' ) ) ) {
+			preg_match_all( '/(?:awt-cover|cds--\w+)/', (string) $tags->get_attribute( 'class' ), $m );
+			$out[] = implode( ' ', $m[0] );
+		}
+		return $out;
+	}
+
+	/**
+	 * Dark unless WordPress marks it light.
 	 */
 	public function test_content_follows_the_covers_background(): void {
 		$dark = $this->cover();
 		$this->assertSame( array( 'awt-cover-content cds--g100' ), $this->scopes( $dark ) );
 		$this->assertSame( array( 'awt-cover-content cds--white' ), $this->scopes( $this->cover( array( 'isDark' => false ), 'is-light' ) ) );
-		preg_match( '/<div class="([^"]*wp-block-cover[^"]*)"/', $dark, $m );
-		$this->assertStringNotContainsString( 'cds--', $m[1] );
+	}
+
+	/**
+	 * A Cover keeps its light-page colors where a visitor can get a dark page,
+	 * and is untouched on a site that is always light or always dark.
+	 */
+	public function test_cover_keeps_its_colors_where_the_scheme_varies(): void {
+		$this->assertTrue( \AWT\Theme\CoreCover\scheme_varies() );
+		$this->assertSame( array( 'awt-cover cds--white' ), $this->covers( $this->cover() ) );
+		$this->assertSame( array( 'awt-cover cds--white' ), $this->covers( $this->cover( array( 'isDark' => false ), 'is-light' ) ) );
+		foreach ( array( 'light', 'dark' ) as $scheme ) {
+			\AWT\Theme\Settings\set( 'site.colorScheme', $scheme );
+			$html = $this->cover();
+			$this->assertSame( array( '' ), $this->covers( $html ), $scheme );
+			$this->assertSame( array( 'awt-cover-content cds--g100' ), $this->scopes( $html ), $scheme );
+		}
+	}
+
+	/**
+	 * In a Section with a theme of its own, Covers take the Section's palette.
+	 */
+	public function test_in_a_section_with_its_own_theme(): void {
+		$covers  = $this->cover()
+			. $this->cover( array( 'isDark' => false ), 'is-light' );
+		$layer   = '<!-- wp:cover {"overlayColor":"layer-01","isDark":false} --><div class="wp-block-cover is-light"><span aria-hidden="true" class="wp-block-cover__background has-layer-01-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container">x</div></div><!-- /wp:cover -->';
+		$section = static fn( string $attrs ): string => do_blocks( '<!-- wp:awt/section ' . $attrs . ' -->' . $layer . '<!-- /wp:awt/section -->' );
+
+		$own = $section( '{"themeScope":"dark"}' );
+		$this->assertSame( array( '' ), $this->covers( $own ) );
+		$this->assertSame( array( '' ), $this->scopes( $own ) );
+		foreach ( array( $section( '{}' ), $section( '{"themeScope":"inherit"}' ) ) as $page ) {
+			$this->assertSame( array( 'awt-cover cds--white' ), $this->covers( $page ) );
+			$this->assertSame( array( 'awt-cover-content cds--white' ), $this->scopes( $page ) );
+		}
+
+		$html = \AWT\Theme\CoreCover\in_themed_section( $covers, array( 'attrs' => array( 'themeScope' => 'g100' ) ) );
+		$this->assertSame( array( '', '' ), $this->covers( $html ) );
+		$this->assertSame( array( 'awt-cover-content cds--g100', 'awt-cover-content cds--white' ), $this->scopes( $html ) );
 	}
 
 	/**
@@ -98,10 +154,23 @@ class Test_Core_Cover extends WP_UnitTestCase {
 	}
 
 	/**
-	 * A light palette overlay that turns dark with the page needs nothing; a
-	 * dark one and one that stays light do.
+	 * On a site that is always dark, a light palette overlay is dark too, and
+	 * needs nothing; a dark one and one that stays light do.
 	 */
 	public function test_palette_overlays(): void {
+		$this->assertSame(
+			array( 'awt-cover-content cds--white' ),
+			$this->scopes(
+				$this->cover(
+					array(
+						'isDark'       => false,
+						'overlayColor' => 'layer-01',
+					),
+					'is-light'
+				)
+			)
+		);
+		\AWT\Theme\Settings\set( 'site.colorScheme', 'dark' );
 		$colors = \AWT\Theme\CoreCover\page_colors();
 		$this->assertContains( 'background', $colors );
 		$this->assertContains( 'layer-01', $colors );
@@ -121,7 +190,9 @@ class Test_Core_Cover extends WP_UnitTestCase {
 	 * has its own.
 	 */
 	public function test_own_class_and_nested(): void {
-		$this->assertSame( array( '' ), $this->scopes( $this->cover( array( 'className' => 'cds--g90' ), 'cds--g90' ) ) );
+		$own = $this->cover( array( 'className' => 'cds--g90' ), 'cds--g90' );
+		$this->assertSame( array( '' ), $this->scopes( $own ) );
+		$this->assertSame( array( 'cds--g90' ), $this->covers( $own ) );
 		$this->assertSame(
 			array( 'awt-cover-content cds--g100', 'awt-cover-content cds--white' ),
 			$this->scopes( $this->cover( array(), '', $this->cover( array( 'isDark' => false ), 'is-light' ) ) )

@@ -23,6 +23,7 @@
   badge breaks instead of making the page scroll sideways on narrow screens.
 - Links to a part of the same page no longer scroll smoothly for visitors who prefer reduced motion.
 - Links and AWT blocks in WordPress's Cover block take colors that suit its background, light or dark.
+- WordPress's Cover block keeps the colors picked for it in dark mode.
 
 ### [Breaking]
 
