@@ -57,16 +57,17 @@ select:-webkit-autofill {
    right-to-left page set "+46 70 123" as "123 70 46+". `plaintext` lets the
    text decide: a number alone reads from left to right, and a link with words
    in it keeps the direction of its words. It is not inherited, and the text can
-   be further in, in a Button's span or a heading in a clickable Tile. (Same
-   report.) */
+   be further in, in a Button's span or a heading in a clickable Tile. The Tile
+   is no link in the editor, and carries `data-awt-tel` there. (Same report.) */
 a[href^="tel:"]:where(:dir(rtl)),
-a[href^="tel:"] :where(:dir(rtl)) {
+a[href^="tel:"] :where(:dir(rtl)),
+[data-awt-tel] :where(:dir(rtl)) {
 	unicode-bidi: plaintext;
 }
 
 /* A heading that reads from left to right would also start on the left. It
    starts where the page's other text does, or as the author aligned it. */
-:where(a[href^="tel:"]:dir(rtl), a[href^="tel:"] :dir(rtl)) {
+:where(a[href^="tel:"]:dir(rtl), a[href^="tel:"] :dir(rtl), [data-awt-tel] :dir(rtl)) {
 	text-align: -webkit-match-parent;
 	text-align: match-parent;
 }

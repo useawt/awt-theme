@@ -62,7 +62,7 @@
   other, and the link in the AWT: Card pattern says where it goes.
 - Patterns with the page's main heading in them say which template goes with them.
 - The phone menu no longer has a short grey line at its edge.
-- In the editor, the open tab in vertical Tabs is marked at its side, as on the page.
+- In the editor, Tabs mark the tab that is open on the page, and vertical Tabs mark it at its side.
 - On right-to-left sites, the phone menu slides in from the right, a Tooltip's arrow points at its
   text, and the spaces and lines in the header, Select, Tabs, Tiles and WordPress's buttons and
   checkboxes are on the correct side.

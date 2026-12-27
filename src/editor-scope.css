@@ -200,37 +200,38 @@ body.editor-styles-wrapper .cds--tabs > .cds--tab-content {
 	flex: 1 1 100%;
 }
 
-/* Editor preview: mark the first tab as visually selected.
+/* Editor preview: mark the open tab.
  *
- * On the published page, `view.js`'s init() callback marks the first tab
- * with `aria-selected="true"` + `cds--tabs__nav-item--selected` so Carbon's
- * blue border-block-end (the active-state underline) applies. The editor
- * has no interactivity runtime — without this rule every tab shows as
- * unselected (no blue underline), which doesn't match what readers see.
+ * On the published page, render.php opens the first tab that is not disabled,
+ * with `aria-selected="true"` + `cds--tabs__nav-item--selected`, so Carbon's
+ * blue border-block-end (the active-state underline) applies. In the editor no
+ * tab is selected — without this rule every tab shows as unselected (no blue
+ * underline), which doesn't match what readers see.
  *
- * `:first-of-type` targets the first <li> child of .cds--tabs. We apply
- * the same border + font-weight that Carbon's CSS gives to the
- * --selected modifier. */
-body.editor-styles-wrapper .cds--tabs > .wp-block-awt-tab:first-of-type .cds--tabs__nav-link,
-body.editor-styles-wrapper .cds--tabs > .cds--tabs__nav-item:first-of-type .cds--tabs__nav-link {
+ * The selector is that first tab: one that is not disabled, and that does not
+ * come after another one that is not disabled. It was the first tab whatever
+ * its state, so a disabled one was drawn as open (found 2026-12-27). We apply
+ * the same border + font-weight that Carbon's CSS gives to the --selected
+ * modifier. */
+body.editor-styles-wrapper .cds--tabs > .cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled):not(.cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled) ~ .cds--tabs__nav-item) .cds--tabs__nav-link {
 	border-block-end: 2px solid var(--cds-border-interactive, #0f62fe);
 	color: var(--cds-text-primary, #161616);
 	font-weight: 600;
 }
 
-/* Vertical tabs mark the selected one at its side, with no line between it and
- * its panel, also while it is hovered: theme.css's rules for the published page,
- * which find the selected tab by a class no tab has in the editor. `!important`
- * because Carbon's hover rule is made of seven classes. */
-body.editor-styles-wrapper .cds--tabs--vertical > .wp-block-awt-tab:first-of-type {
+/* Vertical tabs mark it at its side, with no line between it and its panel, also
+ * while it is hovered: theme.css's rules for the published page, which find the
+ * open tab by a class no tab has in the editor. `!important` because Carbon's
+ * hover rule is made of seven classes. */
+body.editor-styles-wrapper .cds--tabs--vertical > .cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled):not(.cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled) ~ .cds--tabs__nav-item) {
 	border-inline: none;
 	background-color: var(--cds-layer-01, #f4f4f4) !important;
 	box-shadow: inset 3px 0 0 0 var(--cds-border-interactive, #0f62fe) !important;
 }
-body.editor-styles-wrapper .cds--tabs--vertical > .wp-block-awt-tab:first-of-type:where(:dir(rtl)) {
+body.editor-styles-wrapper .cds--tabs--vertical > .cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled):not(.cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled) ~ .cds--tabs__nav-item):where(:dir(rtl)) {
 	box-shadow: inset -3px 0 0 0 var(--cds-border-interactive, #0f62fe) !important;
 }
-body.editor-styles-wrapper .cds--tabs--vertical > .wp-block-awt-tab:first-of-type .cds--tabs__nav-link {
+body.editor-styles-wrapper .cds--tabs--vertical > .cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled):not(.cds--tabs__nav-item:not(.cds--tabs__nav-item--disabled) ~ .cds--tabs__nav-item) .cds--tabs__nav-link {
 	border-block-end: none;
 }
 
